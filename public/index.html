@@ -1,0 +1,2172 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>텀블러 공장 제조품질관리</title>
+    <style>
+      :root {
+        font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+        color: #19342d;
+        background: #f2f6f3;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .app-header {
+        min-height: 76px;
+        box-sizing: border-box;
+        width: 100%;
+        padding: 12px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        background: #fff;
+        border-bottom: 1px solid #d8e3dc;
+      }
+
+      .brand-link,
+      .header-actions,
+      .header-actions nav {
+        display: flex;
+        align-items: center;
+      }
+
+      .brand-link {
+        gap: 12px;
+        color: inherit;
+        font-size: 20px;
+        font-weight: 750;
+        text-decoration: none;
+      }
+
+      .brand-link img {
+        width: 44px;
+        height: 44px;
+      }
+
+      .header-actions {
+        gap: 22px;
+      }
+
+      .header-actions nav {
+        gap: 20px;
+      }
+
+      .header-actions a {
+        color: #276447;
+        font-weight: 650;
+      }
+
+      .header-user {
+        color: #40584d;
+        white-space: nowrap;
+      }
+
+      .logout-button {
+        width: auto;
+        margin: 0;
+        padding: 9px 14px;
+      }
+
+      .logout-button:disabled {
+        cursor: not-allowed;
+      }
+
+      .yellow-notice {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 14px 32px;
+        color: #624b0b;
+        background: #fff3bf;
+        border-bottom: 1px solid #ead98a;
+        line-height: 1.5;
+      }
+
+      .app-footer {
+        padding: 18px 24px;
+        color: #52665b;
+        text-align: center;
+        background: #fff;
+        border-top: 1px solid #d8e3dc;
+      }
+
+      .page-content {
+        flex: 1;
+        width: 100%;
+        box-sizing: border-box;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px;
+      }
+
+      .login-box {
+        width: min(100% - 40px, 420px);
+        box-sizing: border-box;
+        padding: 36px;
+        border: 1px solid #d8e3dc;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 12px 34px rgb(25 52 45 / 8%);
+      }
+
+      h1 {
+        margin: 0 0 28px;
+        font-size: 28px;
+        line-height: 1.35;
+      }
+
+      label {
+        display: block;
+        margin: 18px 0 8px;
+        font-weight: 650;
+      }
+
+      input,
+      select,
+      textarea {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #b9c9c0;
+        border-radius: 9px;
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: 3px solid #b8d9c7;
+        border-color: #39785a;
+      }
+
+      button {
+        width: 100%;
+        margin-top: 24px;
+        padding: 14px;
+        border: 0;
+        border-radius: 9px;
+        color: #fff;
+        background: #276447;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        cursor: wait;
+        opacity: 0.7;
+      }
+
+      .error-message {
+        margin: 16px 0 0;
+        color: #b42318;
+        font-weight: 600;
+      }
+
+      #app-screen {
+        width: min(100%, 920px);
+        box-sizing: border-box;
+        padding: 24px;
+        border-radius: 14px;
+        background: #fff;
+      }
+
+      #app-screen h1 {
+        margin-bottom: 0;
+      }
+
+      .screen-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .screen-heading button {
+        width: auto;
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 11px 18px;
+      }
+
+      .screen-view {
+        margin-top: 24px;
+      }
+
+      .home-date {
+        max-width: 280px;
+      }
+
+      .home-summary-cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 22px;
+      }
+
+      .home-summary-card {
+        min-height: 96px;
+        box-sizing: border-box;
+        padding: 18px;
+        border: 1px solid #d8e3dc;
+        border-radius: 12px;
+        background: #f8faf8;
+        width: 100%;
+        margin: 0;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .home-summary-card:hover {
+        background: #edf5ef;
+      }
+
+      /* 켜진 숫자 카드: 굵은 테두리와 진한 바탕(마우스를 올렸을 때와 다름) */
+      .home-summary-card[aria-pressed="true"] {
+        border: 3px solid #276447;
+        background: #cfe6d8;
+      }
+
+      .home-summary-card span {
+        display: block;
+        color: #52665b;
+        font-weight: 650;
+      }
+
+      .home-summary-card strong {
+        display: block;
+        margin-top: 10px;
+        font-size: 28px;
+      }
+
+      .home-inspection-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .home-inspection-card {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+        margin: 0;
+        padding: 12px;
+        border: 1px solid #d8e3dc;
+        color: #19342d;
+        background: #fff;
+        font-weight: 400;
+        text-align: left;
+      }
+
+      .home-inspection-card:hover {
+        background: #f2f6f3;
+      }
+
+      .home-inspection-card img,
+      .home-inspection-card .no-photo {
+        display: grid;
+        width: 112px;
+        height: 88px;
+        place-items: center;
+        object-fit: cover;
+        border-radius: 8px;
+        background: #edf2ee;
+      }
+
+      .home-inspection-details {
+        display: grid;
+        gap: 5px;
+      }
+
+      .home-inspection-details strong {
+        overflow-wrap: anywhere;
+      }
+
+      .home-list-message {
+        margin: 18px 0 0;
+        color: #52665b;
+      }
+
+      .inspection-fields {
+        max-width: 620px;
+      }
+
+      .weight-range {
+        margin: 12px 0 0;
+        padding: 12px 14px;
+        border-radius: 8px;
+        color: #315b45;
+        background: #edf5ef;
+        font-weight: 650;
+      }
+
+      .image-previews {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .image-previews img {
+        width: 92px;
+        height: 92px;
+        object-fit: cover;
+        border: 1px solid #d8e3dc;
+        border-radius: 8px;
+      }
+
+      .inspection-summary {
+        display: grid;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+
+      .inspection-summary p {
+        margin: 0;
+      }
+
+      .inspection-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        border-bottom: 1px solid #d8e3dc;
+      }
+
+      .inspection-tabs button {
+        width: auto;
+        margin: 0;
+        padding: 12px 14px;
+        border-radius: 8px 8px 0 0;
+        color: #40584d;
+        background: #edf2ee;
+      }
+
+      .inspection-tabs button[aria-selected="true"] {
+        color: #fff;
+        background: #276447;
+      }
+
+      .inspection-tab-panel {
+        min-height: 48px;
+        padding-top: 18px;
+      }
+
+      .inspection-detail-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+        gap: 28px;
+      }
+
+      .detail-main-image {
+        display: grid;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid #d8e3dc;
+        border-radius: 10px;
+        background: #f2f6f3;
+      }
+
+      .detail-main-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .detail-thumbnails {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .detail-thumbnails button {
+        width: 68px;
+        height: 68px;
+        margin: 0;
+        padding: 3px;
+        overflow: hidden;
+        border: 2px solid transparent;
+        background: #fff;
+      }
+
+      .detail-thumbnails button[aria-current="true"] {
+        border-color: #276447;
+      }
+
+      .detail-thumbnails img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 5px;
+      }
+
+      .detail-values {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+      }
+
+      .detail-values div {
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 8px;
+      }
+
+      .detail-values dt {
+        color: #52665b;
+        font-weight: 650;
+      }
+
+      .detail-values dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .detail-edit {
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid #d8e3dc;
+      }
+
+      .detail-edit button {
+        margin-top: 18px;
+      }
+
+      /* 설정: Gemini 판독 지시 */
+      .prompt-settings {
+        margin-top: 28px;
+      }
+
+      .prompt-settings button {
+        width: auto;
+        padding: 12px 18px;
+      }
+
+      /* 2번 탭: AI 판독 결과 */
+      .gemini-result { display: grid; gap: 14px; }
+
+      .gemini-result-heading { display: flex; align-items: center; gap: 12px; }
+
+      .gemini-result-heading h3 { margin: 0; }
+
+      .gemini-result-badge { padding: 5px 10px; border-radius: 999px; color: #315b45; background: #edf5ef; font-size: 14px; font-weight: 750; }
+
+      .gemini-result-badge-review { color: #6b4e00; background: #fff3bf; }
+
+      .gemini-result button { width: fit-content; margin: 0; padding: 10px 16px; }
+
+      .gemini-run-controls { display: grid; grid-template-columns: minmax(140px, 0.7fr) minmax(220px, 1.4fr) auto; align-items: end; gap: 12px; }
+
+      .gemini-run-controls label { margin-top: 0; }
+
+      .gemini-result-fields { display: grid; gap: 12px; margin: 0; }
+
+      .gemini-result-fields div { padding: 14px; border: 1px solid #d8e3dc; border-radius: 10px; background: #fbfcfb; }
+
+      .gemini-result-fields dt { margin-bottom: 6px; color: #52665b; font-weight: 700; }
+
+      .gemini-result-fields dd { margin: 0; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+      .gemini-result-fields .gemini-decision dd { font-size: 24px; font-weight: 800; }
+
+      .gemini-result-message { margin: 0; color: #52665b; }
+
+      .gemini-comparison { display: grid; gap: 14px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #d8e3dc; }
+
+      .gemini-comparison h3 { margin: 0; }
+
+      .gemini-comparison-selectors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+      .gemini-comparison-table-wrap { overflow-x: auto; }
+
+      .gemini-comparison-table { width: 100%; min-width: 600px; border-collapse: collapse; }
+
+      .gemini-comparison-table th,
+      .gemini-comparison-table td { padding: 12px; border: 1px solid #d8e3dc; text-align: left; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+      .gemini-comparison-table thead th { background: #edf5ef; }
+
+      .gemini-comparison-table tbody th { width: 150px; color: #52665b; background: #fbfcfb; }
+
+      /* 3번 탭: 검사기준과 비교하기 */
+      .evidence-panel { display: grid; gap: 14px; }
+
+      .evidence-panel h3 { margin: 0; }
+
+      .standard-text { border: 1px solid #d8e3dc; border-radius: 10px; background: #fbfcfb; }
+
+      .standard-text summary { padding: 14px; cursor: pointer; font-weight: 700; }
+
+      .standard-text-body { margin: 0; padding: 0 14px 14px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit; }
+
+      .standard-text .error-message { margin: 0; padding: 0 14px 14px; }
+
+      /* 검사 상세 맨 아래: 변경 이력 */
+      .detail-history { margin-top: 28px; }
+
+      .detail-history .gemini-result-message { margin: 0; padding: 0 14px 14px; }
+
+      .history-list { margin: 0; padding: 0 14px 14px 36px; display: grid; gap: 8px; line-height: 1.5; }
+
+      .history-list li { padding-left: 4px; overflow-wrap: anywhere; }
+
+      /* 4번 탭: 내 판단 */
+      .judgment-panel { display: grid; gap: 22px; }
+
+      .judgment-panel h3 { margin: 0 0 10px; }
+
+      .judgment-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+
+      .judgment-buttons button { width: auto; margin: 0; padding: 12px 22px; color: #40584d; background: #edf2ee; }
+
+      .judgment-buttons button[data-decision][aria-pressed="true"] { color: #fff; }
+
+      .judgment-buttons button[data-decision="OK"][aria-pressed="true"] { background: #2f7d4f; }
+
+      .judgment-buttons button[data-decision="NG"][aria-pressed="true"] { background: #c0392b; }
+
+      .judgment-buttons button[data-decision="HOLD"][aria-pressed="true"] { background: #d9822b; }
+
+      .judgment-defects button { padding: 8px 14px; font-size: 14px; }
+
+      .judgment-defects button[aria-pressed="true"] { color: #fff; background: #3b5b8a; }
+
+      .evidence-panel button { width: fit-content; margin: 0; padding: 10px 16px; }
+
+      .evidence-prompt { display: grid; gap: 6px; max-width: 420px; }
+
+      .evidence-prompt label { margin-top: 0; }
+
+      .evidence-prompt-used { margin: 0; padding: 0 14px 14px; color: #52665b; font-weight: 650; }
+
+      .evidence-answer { display: grid; gap: 10px; padding: 14px; border: 1px solid #d8e3dc; border-radius: 10px; background: #fbfcfb; }
+
+      .evidence-answer-text { line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+      .evidence-mock { width: fit-content; margin: 0; padding: 6px 10px; border-radius: 8px; color: #6b4e00; background: #fff3bf; font-weight: 700; }
+
+      .inspection-detail-error {
+        margin: 0;
+        color: #b42318;
+        font-weight: 600;
+      }
+
+      #not-found-view p {
+        margin: 0 0 18px;
+      }
+
+      #not-found-view a {
+        display: inline-block;
+        padding: 10px 16px;
+        border-radius: 8px;
+        color: #fff;
+        background: #276447;
+        font-weight: 700;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand-link" href="/" data-link aria-label="텀블러 공장 제조품질관리 홈">
+        <img src="/logo.svg" alt="" />
+        <span>텀블러 공장 제조품질관리</span>
+      </a>
+      <div id="header-actions" class="header-actions" hidden>
+        <nav aria-label="주요 메뉴">
+          <a href="/settings" data-link>설정</a>
+          <span id="header-user" class="header-user"></span>
+        </nav>
+        <button id="logout-button" class="logout-button" type="button">로그아웃</button>
+      </div>
+    </header>
+
+    <aside id="yellow-notice" class="yellow-notice" hidden>
+      AI 분석 결과는 보조 자료이며 품질 담당자의 확인이 필요합니다. 최종 출하 승인은 현장 기준에 따라 별도로 진행하세요.
+    </aside>
+
+    <div class="page-content">
+      <main id="login-box" class="login-box">
+        <h1>텀블러 공장 제조품질관리</h1>
+        <form id="login-form">
+          <label for="username">계정</label>
+          <input id="username" name="username" value="writer" autocomplete="username" required />
+
+          <label for="password">비밀번호</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            value="writer1234!"
+            autocomplete="current-password"
+            required
+          />
+
+          <button id="login-button" type="submit">로그인</button>
+          <p id="login-error" class="error-message" role="alert" hidden></p>
+        </form>
+      </main>
+
+      <main id="app-screen" hidden>
+        <div class="screen-heading">
+          <h1 id="screen-title">품질 현황</h1>
+          <button id="new-inspection-link" type="button" data-route="/inspections/new" hidden>사진 등록</button>
+        </div>
+        <section id="home-view" class="screen-view" hidden>
+          <label class="home-date" for="home-date">날짜</label>
+          <input id="home-date" class="home-date" type="date" />
+          <p id="home-summary-error" class="error-message" role="alert" hidden></p>
+          <div class="home-summary-cards" aria-live="polite">
+            <button type="button" class="home-summary-card" data-home-filter="all" aria-pressed="false"><span>검사 건수</span><strong id="home-total">0</strong></button>
+            <button type="button" class="home-summary-card" data-home-filter="NG" aria-pressed="false"><span>NG 건수</span><strong id="home-ng">0</strong></button>
+            <button type="button" class="home-summary-card" data-home-filter="HOLD" aria-pressed="false"><span>HOLD 건수</span><strong id="home-hold">0</strong></button>
+            <button type="button" class="home-summary-card" data-home-filter="review-pending" aria-pressed="false"><span>보고서 검토 대기</span><strong id="home-review-pending">0</strong></button>
+          </div>
+          <p id="home-list-error" class="error-message" role="alert" hidden></p>
+          <div id="home-inspection-list" class="home-inspection-list" aria-live="polite"></div>
+        </section>
+        <section id="settings-view" class="screen-view" hidden>
+          <h2>저장소 상태</h2>
+          <p id="storage-status" role="status">저장소 상태를 불러오는 중입니다.</p>
+          <p id="gemini-status" role="status">Gemini 판독 상태를 불러오는 중입니다.</p>
+          <div class="prompt-settings">
+            <h2>Gemini 판독 지시</h2>
+            <label for="prompt-version">버전</label>
+            <select id="prompt-version" disabled></select>
+            <label for="prompt-text">지시문</label>
+            <textarea id="prompt-text" rows="12" disabled></textarea>
+            <button id="save-prompt" type="button" disabled>수정본 저장</button>
+            <p id="prompt-message" role="status" aria-live="polite"></p>
+          </div>
+          <div class="prompt-settings">
+            <h2>NotebookLM 근거 질문</h2>
+            <label for="evidence-prompt-version">버전</label>
+            <select id="evidence-prompt-version" disabled></select>
+            <label for="evidence-prompt-text">근거 질문</label>
+            <textarea id="evidence-prompt-text" rows="12" disabled></textarea>
+            <button id="save-evidence-prompt" type="button" disabled>수정본 저장</button>
+            <p id="evidence-prompt-message" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+        <section id="inspection-new-view" class="screen-view" hidden>
+          <form id="inspection-fields" class="inspection-fields">
+            <label for="inspection-product">제품</label>
+            <select id="inspection-product" name="product_id" required></select>
+
+            <label for="inspection-date">검사일시</label>
+            <input id="inspection-date" name="inspected_at" type="datetime-local" step="1" required />
+
+            <label for="inspection-revision">검사기준</label>
+            <select id="inspection-revision" name="revision">
+              <option value="Rev.A">Rev.A</option>
+              <option value="Rev.B">Rev.B</option>
+            </select>
+
+            <label for="inspection-weight">중량(g)</label>
+            <input id="inspection-weight" name="weight_g" type="number" step="any" />
+            <p id="inspection-weight-range" class="weight-range" aria-live="polite">기준 중량을 불러오는 중입니다.</p>
+
+            <label for="inspection-memo">메모</label>
+            <textarea id="inspection-memo" name="memo"></textarea>
+
+            <label for="inspection-images">사진</label>
+            <input id="inspection-images" name="images" type="file" accept="image/*" multiple />
+            <div id="inspection-image-previews" class="image-previews" aria-live="polite"></div>
+
+            <button id="inspection-submit" type="submit">검사 등록</button>
+            <p id="inspection-submit-error" class="error-message" role="alert" hidden></p>
+          </form>
+        </section>
+        <section id="inspection-detail-view" class="screen-view" hidden>
+          <p id="inspection-detail-error" class="inspection-detail-error" role="alert" hidden></p>
+          <div id="inspection-detail-content" hidden>
+            <div class="inspection-summary">
+              <p>검사번호: <strong id="detail-inspection-id"></strong></p>
+              <p>제품: <strong id="detail-product-name"></strong></p>
+              <p>판정: <strong id="detail-decision"></strong></p>
+              <p id="detail-content-version"></p>
+            </div>
+            <div class="inspection-tabs" role="tablist" aria-label="검사 상세 탭">
+              <button type="button" role="tab" id="detail-tab-1" aria-selected="true" aria-controls="detail-panel">① 사진·측정값</button>
+              <button type="button" role="tab" id="detail-tab-2" aria-selected="false" aria-controls="detail-panel">② AI 결과 확인</button>
+              <button type="button" role="tab" id="detail-tab-3" aria-selected="false" aria-controls="detail-panel">③ 검사기준과 비교하기</button>
+              <button type="button" role="tab" id="detail-tab-4" aria-selected="false" aria-controls="detail-panel">④ 내 판단 기록</button>
+            </div>
+            <div id="detail-panel" class="inspection-tab-panel" role="tabpanel" aria-labelledby="detail-tab-1">
+              <div id="detail-photo-measurement" class="inspection-detail-grid">
+                <div>
+                  <div id="detail-main-image" class="detail-main-image"></div>
+                  <div id="detail-thumbnails" class="detail-thumbnails" aria-label="검사 사진"></div>
+                </div>
+                <div>
+                  <dl class="detail-values">
+                    <div><dt>제품</dt><dd id="detail-value-product"></dd></div>
+                    <div><dt>검사일시</dt><dd id="detail-value-date"></dd></div>
+                    <div><dt>검사기준</dt><dd id="detail-value-revision"></dd></div>
+                    <div><dt>중량</dt><dd id="detail-value-weight"></dd></div>
+                    <div><dt>메모</dt><dd id="detail-value-memo"></dd></div>
+                  </dl>
+                  <form id="detail-edit-form" class="detail-edit">
+                    <label for="detail-edit-product">제품</label>
+                    <select id="detail-edit-product" name="product_id"></select>
+                    <label for="detail-edit-date">검사일시</label>
+                    <input id="detail-edit-date" name="inspected_at" type="datetime-local" step="1" required />
+                    <label for="detail-edit-weight">중량(g)</label>
+                    <input id="detail-edit-weight" name="weight_g" type="number" step="any" />
+                    <button id="detail-edit-save" type="submit">저장</button>
+                    <p id="detail-edit-error" class="error-message" role="alert" hidden></p>
+                  </form>
+                </div>
+              </div>
+              <section id="detail-gemini-result" class="gemini-result" hidden aria-label="AI 판독 결과">
+                <div class="gemini-result-heading">
+                  <h3>AI 판독 결과</h3>
+                  <span id="detail-gemini-badge" class="gemini-result-badge" hidden></span>
+                </div>
+                <div class="gemini-run-controls">
+                  <div>
+                    <label for="detail-gemini-revision">검사기준</label>
+                    <select id="detail-gemini-revision" disabled>
+                      <option value="Rev.A">Rev.A</option>
+                      <option value="Rev.B">Rev.B</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="detail-gemini-prompt">지시문</label>
+                    <select id="detail-gemini-prompt" disabled></select>
+                  </div>
+                  <button id="detail-gemini-request" type="button" disabled>AI 판독 요청</button>
+                </div>
+                <p id="detail-gemini-request-error" class="error-message" role="alert" hidden></p>
+                <p id="detail-gemini-state" class="gemini-result-message" role="status" hidden></p>
+                <p id="detail-gemini-stale" class="weight-range" hidden>검사 기록이 바뀌기 전의 결과입니다. 다시 판독해 주세요.</p>
+                <div id="detail-gemini-fields"></div>
+                <section id="detail-gemini-comparison" class="gemini-comparison" hidden aria-label="판독 이력과 결과 비교">
+                  <h3>판독 이력과 결과 비교</h3>
+                  <div class="gemini-comparison-selectors">
+                    <div>
+                      <label for="detail-gemini-compare-left">첫 번째 결과</label>
+                      <select id="detail-gemini-compare-left"></select>
+                    </div>
+                    <div>
+                      <label for="detail-gemini-compare-right">두 번째 결과</label>
+                      <select id="detail-gemini-compare-right"></select>
+                    </div>
+                  </div>
+                  <div id="detail-gemini-comparison-output" class="gemini-comparison-table-wrap"></div>
+                </section>
+              </section>
+              <section id="detail-evidence" class="evidence-panel" hidden aria-label="검사기준과 비교하기">
+                <h3>검사기준과 비교하기</h3>
+                <p id="detail-evidence-error" class="error-message" role="alert" hidden></p>
+                <details id="detail-standard-details" class="standard-text">
+                  <summary id="detail-standard-summary">검사기준 원문 읽기</summary>
+                  <pre id="detail-standard-text" class="standard-text-body"></pre>
+                  <p id="detail-standard-error" class="error-message" role="alert" hidden></p>
+                </details>
+                <div class="evidence-prompt">
+                  <label for="detail-evidence-prompt">NotebookLM 근거 질문</label>
+                  <select id="detail-evidence-prompt" disabled></select>
+                </div>
+                <button id="detail-evidence-ask" type="button" disabled>근거 확인</button>
+                <p id="detail-evidence-guide" class="gemini-result-message" hidden></p>
+                <p id="detail-evidence-failure" class="error-message" role="alert" hidden></p>
+                <div id="detail-evidence-answer" class="evidence-answer" hidden>
+                  <p id="detail-evidence-mock" class="evidence-mock" hidden>모의 응답 — 실제 NotebookLM 연결 아님</p>
+                  <div id="detail-evidence-answer-text" class="evidence-answer-text"></div>
+                  <p id="detail-evidence-sources" class="gemini-result-message" hidden></p>
+                </div>
+                <details id="detail-evidence-question-details" class="standard-text" hidden>
+                  <summary>NotebookLM에 보낸 질문 보기</summary>
+                  <pre id="detail-evidence-question" class="standard-text-body"></pre>
+                  <p id="detail-evidence-question-prompt" class="evidence-prompt-used"></p>
+                </details>
+              </section>
+              <section id="detail-judgment" class="judgment-panel" hidden aria-label="내 판단 기록">
+                <div>
+                  <h3>판정</h3>
+                  <div id="detail-decision-buttons" class="judgment-buttons" role="group" aria-label="판정">
+                    <button type="button" data-decision="OK" aria-pressed="false">정상 OK</button>
+                    <button type="button" data-decision="NG" aria-pressed="false">불량 NG</button>
+                    <button type="button" data-decision="HOLD" aria-pressed="false">보류 HOLD</button>
+                  </div>
+                </div>
+                <div>
+                  <h3>불량</h3>
+                  <div id="detail-defect-buttons" class="judgment-buttons judgment-defects" role="group" aria-label="불량">
+                    <button type="button" data-defect="D01" aria-pressed="false">스크래치</button>
+                    <button type="button" data-defect="D02" aria-pressed="false">찍힘</button>
+                    <button type="button" data-defect="D03" aria-pressed="false">라벨 오류</button>
+                    <button type="button" data-defect="D04" aria-pressed="false">뚜껑 조립 오류</button>
+                  </div>
+                </div>
+                <div>
+                  <label for="detail-judgment-memo">조치 메모</label>
+                  <textarea id="detail-judgment-memo" rows="4"></textarea>
+                </div>
+                <div>
+                  <label for="detail-judgment-reason">변경 사유</label>
+                  <input id="detail-judgment-reason" type="text" />
+                </div>
+              </section>
+            </div>
+            <details id="detail-history" class="standard-text detail-history">
+              <summary>변경 이력</summary>
+              <p id="detail-history-empty" class="gemini-result-message" hidden>아직 저장한 판단이 없습니다.</p>
+              <p id="detail-history-error" class="error-message" role="alert" hidden></p>
+              <ol id="detail-history-list" class="history-list"></ol>
+            </details>
+          </div>
+        </section>
+        <section id="not-found-view" hidden>
+          <p>페이지를 찾을 수 없습니다</p>
+          <a href="/" data-link>홈으로 가기</a>
+        </section>
+      </main>
+    </div>
+
+    <footer id="app-footer" class="app-footer" hidden>텀블러 공장 품질관리 시스템입니다.</footer>
+
+    <script>
+      const loginBox = document.querySelector('#login-box');
+      const appScreen = document.querySelector('#app-screen');
+      const loginForm = document.querySelector('#login-form');
+      const loginButton = document.querySelector('#login-button');
+      const loginError = document.querySelector('#login-error');
+      const headerActions = document.querySelector('#header-actions');
+      const headerUser = document.querySelector('#header-user');
+      const logoutButton = document.querySelector('#logout-button');
+      const yellowNotice = document.querySelector('#yellow-notice');
+      const appFooter = document.querySelector('#app-footer');
+      const screenTitle = document.querySelector('#screen-title');
+      const notFoundView = document.querySelector('#not-found-view');
+      const newInspectionLink = document.querySelector('#new-inspection-link');
+      const inspectionNewView = document.querySelector('#inspection-new-view');
+      const inspectionForm = document.querySelector('#inspection-fields');
+      const productSelect = document.querySelector('#inspection-product');
+      const revisionSelect = document.querySelector('#inspection-revision');
+      const weightRange = document.querySelector('#inspection-weight-range');
+      const imageInput = document.querySelector('#inspection-images');
+      const imagePreviews = document.querySelector('#inspection-image-previews');
+      const inspectionSubmit = document.querySelector('#inspection-submit');
+      const inspectionSubmitError = document.querySelector('#inspection-submit-error');
+      // 고른 사진의 data 주소 글입니다. 미리 보기와 등록에 같은 글을 씁니다.
+      let selectedImageDataUrls = [];
+      let imageSelectionVersion = 0;
+      const homeView = document.querySelector('#home-view');
+      const homeDate = document.querySelector('#home-date');
+      const homeSummaryError = document.querySelector('#home-summary-error');
+      let homeRequestId = 0;
+      const homeListError = document.querySelector('#home-list-error');
+      const homeInspectionList = document.querySelector('#home-inspection-list');
+      let homeListRequestId = 0;
+      // 켜 둔 숫자 카드 거르기('NG', 'HOLD', 'review-pending' 또는 null)입니다. 날짜를 바꿔도 그대로 둡니다.
+      let activeHomeFilter = null;
+      const settingsView = document.querySelector('#settings-view');
+      const storageStatus = document.querySelector('#storage-status');
+      let storageStatusRequestId = 0;
+      const geminiStatus = document.querySelector('#gemini-status');
+      const promptVersion = document.querySelector('#prompt-version');
+      const promptText = document.querySelector('#prompt-text');
+      const savePromptButton = document.querySelector('#save-prompt');
+      const promptMessage = document.querySelector('#prompt-message');
+      let promptRecords = [];
+      const evidencePromptVersion = document.querySelector('#evidence-prompt-version');
+      const evidencePromptText = document.querySelector('#evidence-prompt-text');
+      const saveEvidencePromptButton = document.querySelector('#save-evidence-prompt');
+      const evidencePromptMessage = document.querySelector('#evidence-prompt-message');
+      let evidencePromptRecords = [];
+      const inspectionDetailView = document.querySelector('#inspection-detail-view');
+      const inspectionDetailContent = document.querySelector('#inspection-detail-content');
+      const inspectionDetailError = document.querySelector('#inspection-detail-error');
+      const detailPanel = document.querySelector('#detail-panel');
+      const detailPhotoMeasurement = document.querySelector('#detail-photo-measurement');
+      const detailJudgment = document.querySelector('#detail-judgment');
+      const detailDecisionButtons = [...document.querySelectorAll('#detail-decision-buttons button')];
+      const detailDefectButtons = [...document.querySelectorAll('#detail-defect-buttons button')];
+      const detailJudgmentMemo = document.querySelector('#detail-judgment-memo');
+      const detailJudgmentReason = document.querySelector('#detail-judgment-reason');
+      // 4번 탭에서 지금 고른 판정과 불량(저장은 뒤 번호에서 만듭니다)
+      let judgmentDecision = null;
+      let judgmentDefects = new Set();
+      const detailHistory = document.querySelector('#detail-history');
+      const detailHistoryEmpty = document.querySelector('#detail-history-empty');
+      const detailHistoryError = document.querySelector('#detail-history-error');
+      const detailHistoryList = document.querySelector('#detail-history-list');
+      let historyRequestId = 0;
+      const detailGeminiResult = document.querySelector('#detail-gemini-result');
+      const detailGeminiBadge = document.querySelector('#detail-gemini-badge');
+      const detailGeminiRevision = document.querySelector('#detail-gemini-revision');
+      const detailGeminiPrompt = document.querySelector('#detail-gemini-prompt');
+      const detailGeminiRequest = document.querySelector('#detail-gemini-request');
+      const detailGeminiRequestError = document.querySelector('#detail-gemini-request-error');
+      const detailGeminiState = document.querySelector('#detail-gemini-state');
+      const detailGeminiStale = document.querySelector('#detail-gemini-stale');
+      const detailGeminiFields = document.querySelector('#detail-gemini-fields');
+      const detailGeminiComparison = document.querySelector('#detail-gemini-comparison');
+      const detailGeminiCompareLeft = document.querySelector('#detail-gemini-compare-left');
+      const detailGeminiCompareRight = document.querySelector('#detail-gemini-compare-right');
+      const detailGeminiComparisonOutput = document.querySelector('#detail-gemini-comparison-output');
+      let activeDetailInspectionId = '';
+      let activeDetailRevision = 'Rev.A';
+      let detailPromptOptionsInspectionId = '';
+      let detailPromptOptionsRequestId = 0;
+      let detailGeminiOptionsReady = false;
+      let detailGeminiComparisonResultIds = '';
+      let detailGeminiComparisonResults = [];
+      let geminiResultRequestId = 0;
+      let geminiPollTimer = null;
+      const detailEvidence = document.querySelector('#detail-evidence');
+      const detailEvidenceError = document.querySelector('#detail-evidence-error');
+      const detailStandardDetails = document.querySelector('#detail-standard-details');
+      const detailStandardSummary = document.querySelector('#detail-standard-summary');
+      const detailStandardText = document.querySelector('#detail-standard-text');
+      const detailStandardError = document.querySelector('#detail-standard-error');
+      const detailEvidenceAsk = document.querySelector('#detail-evidence-ask');
+      const detailEvidenceGuide = document.querySelector('#detail-evidence-guide');
+      const detailEvidenceFailure = document.querySelector('#detail-evidence-failure');
+      const detailEvidenceAnswer = document.querySelector('#detail-evidence-answer');
+      const detailEvidenceMock = document.querySelector('#detail-evidence-mock');
+      const detailEvidenceAnswerText = document.querySelector('#detail-evidence-answer-text');
+      const detailEvidenceSources = document.querySelector('#detail-evidence-sources');
+      const detailEvidencePrompt = document.querySelector('#detail-evidence-prompt');
+      const detailEvidenceQuestionDetails = document.querySelector('#detail-evidence-question-details');
+      const detailEvidenceQuestion = document.querySelector('#detail-evidence-question');
+      const detailEvidenceQuestionPrompt = document.querySelector('#detail-evidence-question-prompt');
+      let evidenceRequestId = 0;
+      let evidenceAsking = false;
+      let evidenceRevision = '';
+      let standardTextLoadedRevision = '';
+      const detailTabs = [...document.querySelectorAll('.inspection-tabs [role="tab"]')];
+      const detailMainImage = document.querySelector('#detail-main-image');
+      const detailThumbnails = document.querySelector('#detail-thumbnails');
+      let activeDetailImages = [];
+      const detailEditForm = document.querySelector('#detail-edit-form');
+      const detailEditSave = document.querySelector('#detail-edit-save');
+      const detailEditError = document.querySelector('#detail-edit-error');
+      const roleLabels = { writer: '작성자', reviewer: '검토자', 'factory-user': '품질관리' };
+      const productNames = { 'P-SILVER': '텀블러 실버', 'P-WHITE': '텀블러 화이트', 'P-BLACK': '텀블러 블랙' };
+      const decisionLabels = { OK: '정상', NG: '불량', HOLD: '보류' };
+
+      // 홈: 하루 현황 숫자를 불러옵니다. 날짜 칸이 비어 있으면 서버가 알려 준 가장 최근 검사일을 넣습니다.
+      async function loadHomeSummary() {
+        const requestId = ++homeRequestId;
+        homeSummaryError.hidden = true;
+        const query = homeDate.value ? `?date=${encodeURIComponent(homeDate.value)}` : '';
+        try {
+          const response = await fetch(`/api/home${query}`);
+          const summary = await response.json();
+          if (!response.ok) throw new Error(summary.error || '하루 현황을 불러오지 못했습니다.');
+          if (requestId !== homeRequestId || window.location.pathname !== '/') return;
+          if (!homeDate.value && summary.date) homeDate.value = summary.date;
+          document.querySelector('#home-total').textContent = summary.total;
+          document.querySelector('#home-ng').textContent = summary.ng;
+          document.querySelector('#home-hold').textContent = summary.hold;
+          document.querySelector('#home-review-pending').textContent = summary.review_pending;
+          await loadHomeInspections();
+        } catch (error) {
+          if (requestId !== homeRequestId) return;
+          homeSummaryError.textContent = error.message || '하루 현황을 불러오지 못했습니다.';
+          homeSummaryError.hidden = false;
+        }
+      }
+
+      // 그 날짜의 검사를 받아 숫자 카드 아래에 카드로 보여 줍니다.
+      async function loadHomeInspections() {
+        const requestId = ++homeListRequestId;
+        homeListError.hidden = true;
+        const params = new URLSearchParams();
+        if (homeDate.value) params.set('date', homeDate.value);
+        if (activeHomeFilter === 'NG' || activeHomeFilter === 'HOLD') {
+          params.set('decision', activeHomeFilter);
+        } else if (activeHomeFilter === 'review-pending') {
+          params.set('review', 'pending');
+        }
+        const query = params.toString();
+
+        try {
+          const response = await fetch(`/api/inspections${query ? `?${query}` : ''}`);
+          const inspections = await response.json();
+          if (!response.ok) throw new Error(inspections.error || '검사 목록을 불러오지 못했습니다.');
+          if (requestId !== homeListRequestId || window.location.pathname !== '/') return;
+          renderHomeInspections(inspections);
+        } catch (error) {
+          if (requestId !== homeListRequestId) return;
+          homeInspectionList.replaceChildren();
+          homeListError.textContent = error.message || '검사 목록을 불러오지 못했습니다.';
+          homeListError.hidden = false;
+        }
+      }
+
+      // 카드에는 첫 사진, 검사번호, 제품 이름, 중량, 판정 글을 둡니다.
+      function renderHomeInspections(inspections) {
+        homeInspectionList.replaceChildren();
+        if (inspections.length === 0) {
+          const message = document.createElement('p');
+          message.className = 'home-list-message';
+          message.textContent = activeHomeFilter
+            ? '이 날짜에 이 종류의 검사가 없습니다.'
+            : '이 날짜에 등록한 검사가 없습니다.';
+          homeInspectionList.append(message);
+          return;
+        }
+
+        inspections.forEach((inspection) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'home-inspection-card';
+          card.dataset.inspectionId = inspection.inspection_id;
+
+          if (inspection.images?.[0]) {
+            const image = document.createElement('img');
+            image.src = inspection.images[0];
+            image.alt = '검사 사진';
+            card.append(image);
+          } else {
+            const placeholder = document.createElement('span');
+            placeholder.className = 'no-photo';
+            placeholder.textContent = '사진 없음';
+            card.append(placeholder);
+          }
+
+          const details = document.createElement('span');
+          details.className = 'home-inspection-details';
+          const id = document.createElement('strong');
+          id.textContent = inspection.inspection_id;
+          const product = document.createElement('span');
+          product.textContent = productNames[inspection.product_id] || inspection.product_id;
+          const weight = document.createElement('span');
+          weight.textContent = inspection.weight_g === null ? '미측정' : `${inspection.weight_g}g`;
+          const decision = document.createElement('span');
+          decision.textContent = decisionLabels[inspection.decision] || '미판정';
+          details.append(id, product, weight, decision);
+          card.append(details);
+          homeInspectionList.append(card);
+        });
+      }
+
+      // 설정 화면: 열 때마다 지금 저장 방식을 불러와 "저장소: (이름)"으로 보여 줍니다.
+      async function loadStorageStatus() {
+        const requestId = ++storageStatusRequestId;
+        storageStatus.textContent = '저장소 상태를 불러오는 중입니다.';
+        try {
+          const response = await fetch('/api/operations');
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || '저장소 상태를 불러오지 못했습니다.');
+          if (requestId !== storageStatusRequestId || window.location.pathname !== '/settings') return;
+          storageStatus.textContent = `저장소: ${result.label}`;
+          geminiStatus.textContent = `Gemini 판독: ${result.gemini_label}`;
+        } catch (error) {
+          if (requestId !== storageStatusRequestId || window.location.pathname !== '/settings') return;
+          storageStatus.textContent = error.message || '저장소 상태를 불러오지 못했습니다.';
+          geminiStatus.textContent = error.message || 'Gemini 판독 상태를 불러오지 못했습니다.';
+        }
+      }
+
+      // 설정: Gemini 판독 지시 목록(기본 원문 v1~v3 다음에 수정본)을 받아 고르는 칸과 글 상자를 채웁니다.
+      async function loadPrompts(selectedName) {
+        promptMessage.textContent = '';
+        try {
+          const response = await fetch('/api/prompts');
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Gemini 지시문을 불러오지 못했습니다.');
+          if (window.location.pathname !== '/settings') return;
+          promptRecords = result.prompts;
+          promptVersion.replaceChildren(...promptRecords.map((prompt) => {
+            const option = document.createElement('option');
+            option.value = prompt.name;
+            option.textContent = prompt.name;
+            return option;
+          }));
+          promptVersion.value = selectedName || result.default;
+          showSelectedPrompt();
+          promptVersion.disabled = false;
+          promptText.disabled = false;
+          savePromptButton.disabled = false;
+        } catch (error) {
+          promptMessage.textContent = error.message || 'Gemini 지시문을 불러오지 못했습니다.';
+        }
+      }
+
+      function showSelectedPrompt() {
+        const selected = promptRecords.find((prompt) => prompt.name === promptVersion.value);
+        promptText.value = selected?.text || '';
+      }
+
+      // 설정: NotebookLM 근거 질문 목록(기본 원문 v1~v3 다음에 수정본). 처음 값은 v3입니다.
+      async function loadEvidencePrompts(selectedName) {
+        evidencePromptMessage.textContent = '';
+        try {
+          const response = await fetch('/api/prompts?kind=notebooklm');
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || '근거 질문을 불러오지 못했습니다.');
+          if (window.location.pathname !== '/settings') return;
+          evidencePromptRecords = result.prompts;
+          evidencePromptVersion.replaceChildren(...evidencePromptRecords.map((prompt) => {
+            const option = document.createElement('option');
+            option.value = prompt.name;
+            option.textContent = prompt.name;
+            return option;
+          }));
+          evidencePromptVersion.value = selectedName || result.default;
+          showSelectedEvidencePrompt();
+          evidencePromptVersion.disabled = false;
+          evidencePromptText.disabled = false;
+          saveEvidencePromptButton.disabled = false;
+        } catch (error) {
+          evidencePromptMessage.textContent = error.message || '근거 질문을 불러오지 못했습니다.';
+        }
+      }
+
+      function showSelectedEvidencePrompt() {
+        const selected = evidencePromptRecords.find((prompt) => prompt.name === evidencePromptVersion.value);
+        evidencePromptText.value = selected?.text || '';
+      }
+
+      // 켜진 숫자 카드에만 표시를 합니다.
+      function updateHomeFilterSelection() {
+        document.querySelectorAll('[data-home-filter]').forEach((card) => {
+          card.setAttribute('aria-pressed', String(card.dataset.homeFilter === activeHomeFilter));
+        });
+      }
+
+      // 로그아웃할 때 날짜, 숫자, 검사 카드를 지웁니다.
+      function clearHome() {
+        homeRequestId += 1;
+        homeListRequestId += 1;
+        homeDate.value = '';
+        activeHomeFilter = null;
+        updateHomeFilterSelection();
+        homeSummaryError.hidden = true;
+        homeListError.hidden = true;
+        homeInspectionList.replaceChildren();
+        ['#home-total', '#home-ng', '#home-hold', '#home-review-pending'].forEach((selector) => {
+          document.querySelector(selector).textContent = '0';
+        });
+      }
+
+      // 검사 상세 화면: 검사 한 건을 받아 위쪽 정보를 채웁니다. 오류가 오면 그 문장만 보여 줍니다.
+      async function loadInspectionDetail(route) {
+        geminiResultRequestId += 1;
+        clearTimeout(geminiPollTimer);
+        geminiPollTimer = null;
+        inspectionDetailContent.hidden = true;
+        inspectionDetailError.hidden = true;
+        try {
+          const response = await fetch(`/api${route}`);
+          const inspection = await response.json();
+          if (!response.ok) throw new Error(inspection.error || '검사를 불러오지 못했습니다.');
+          if (window.location.pathname !== route) return;
+          activeDetailInspectionId = inspection.inspection_id;
+          activeDetailRevision = inspection.revision;
+          // 2번 탭의 지시문 목록은 검사가 바뀔 때만 새로 받습니다.
+          if (detailPromptOptionsInspectionId !== inspection.inspection_id) {
+            detailPromptOptionsInspectionId = inspection.inspection_id;
+            detailGeminiOptionsReady = false;
+            detailGeminiRevision.disabled = true;
+            detailGeminiPrompt.disabled = true;
+            detailGeminiRequest.disabled = true;
+            void loadDetailPromptOptions(inspection.inspection_id);
+          }
+
+          document.querySelector('#detail-inspection-id').textContent = inspection.inspection_id;
+          document.querySelector('#detail-product-name').textContent = productNames[inspection.product_id] || inspection.product_id;
+          document.querySelector('#detail-decision').textContent = decisionLabels[inspection.decision] || '미판정';
+          document.querySelector('#detail-content-version').textContent = `검사 기록 버전: ${inspection.content_version}`;
+          document.querySelector('#detail-value-product').textContent = productNames[inspection.product_id] || inspection.product_id;
+          document.querySelector('#detail-value-date').textContent = inspection.inspected_at;
+          document.querySelector('#detail-value-revision').textContent = inspection.revision;
+          document.querySelector('#detail-value-weight').textContent = inspection.weight_g === null ? '미측정' : `${inspection.weight_g}g`;
+          document.querySelector('#detail-value-memo').textContent = inspection.memo || '없음';
+          // 고치기 칸에 지금 값을 넣어 둡니다.
+          populateDetailProductOptions(inspection.product_id);
+          document.querySelector('#detail-edit-date').value = inspection.inspected_at.replace(' ', 'T');
+          document.querySelector('#detail-edit-weight').value = inspection.weight_g ?? '';
+          detailEditError.hidden = true;
+          renderDetailImages(Array.isArray(inspection.images) ? inspection.images : []);
+          // 4번 탭: 지금 판정(마지막 판단)과 이미 있는 불량을 미리 골라 둡니다. 판정이 없으면 아무것도 고르지 않습니다.
+          judgmentDecision = ['OK', 'NG', 'HOLD'].includes(inspection.decision) ? inspection.decision : null;
+          judgmentDefects = new Set((inspection.defects || []).map((defect) => defect.defect_code));
+          renderJudgmentButtons();
+          // 조치 메모에는 지금 메모를, 변경 사유에는 "담당자 대조 판정 기록"을 미리 넣어 둡니다.
+          detailJudgmentMemo.value = inspection.memo || '';
+          detailJudgmentReason.value = '담당자 대조 판정 기록';
+          void loadHistory(inspection.inspection_id);
+          // 주소 끝에 ?tab=2가 있으면 2번 탭, ?tab=4가 있으면 4번 탭으로 엽니다.
+          const tabInAddress = new URLSearchParams(window.location.search).get('tab');
+          selectDetailTab(tabInAddress === '2' ? 1 : tabInAddress === '4' ? 3 : 0, false);
+          inspectionDetailContent.hidden = false;
+        } catch (error) {
+          if (window.location.pathname !== route) return;
+          inspectionDetailError.textContent = error.message || '검사를 불러오지 못했습니다.';
+          inspectionDetailError.hidden = false;
+        }
+      }
+
+      // 1번 탭 고치기의 제품 칸은 등록 화면과 같은 고르는 글을 씁니다.
+      function populateDetailProductOptions(selectedProductId) {
+        const labels = [
+          ['P-SILVER', '은색 텀블러'],
+          ['P-WHITE', '흰색 텀블러'],
+          ['P-BLACK', '검정 텀블러'],
+        ];
+        document.querySelector('#detail-edit-product').replaceChildren(...labels.map(([id, label]) => {
+          const option = document.createElement('option');
+          option.value = id;
+          option.textContent = label;
+          option.selected = id === selectedProductId;
+          return option;
+        }));
+      }
+
+      // 1번 탭 왼쪽: 첫 사진을 크게, 그 아래에 모든 사진을 작게 보여 줍니다.
+      function renderDetailImages(images) {
+        activeDetailImages = images;
+        detailMainImage.replaceChildren();
+        detailThumbnails.replaceChildren();
+        if (images.length === 0) {
+          detailMainImage.textContent = '등록된 사진이 없습니다.';
+          return;
+        }
+        images.forEach((imageUrl, index) => {
+          const thumbnailButton = document.createElement('button');
+          thumbnailButton.type = 'button';
+          thumbnailButton.dataset.imageIndex = String(index);
+          thumbnailButton.setAttribute('aria-label', `사진 ${index + 1} 크게 보기`);
+          const thumbnail = document.createElement('img');
+          thumbnail.src = imageUrl;
+          thumbnail.alt = '';
+          thumbnailButton.append(thumbnail);
+          detailThumbnails.append(thumbnailButton);
+        });
+        showDetailImage(0);
+      }
+
+      // 고른 사진을 크게 보여 주고, 그 작은 사진에 표시를 합니다.
+      function showDetailImage(index) {
+        const imageUrl = activeDetailImages[index];
+        if (!imageUrl) return;
+        const image = document.createElement('img');
+        image.src = imageUrl;
+        image.alt = `검사 사진 ${index + 1}`;
+        detailMainImage.replaceChildren(image);
+        [...detailThumbnails.querySelectorAll('button')].forEach((button, buttonIndex) => {
+          button.setAttribute('aria-current', String(buttonIndex === index));
+        });
+      }
+
+      // 변경 이력: 판단을 최신부터 한 줄씩 보여 줍니다. 상세를 그릴 때마다 처음처럼 접어 둡니다.
+      async function loadHistory(inspectionId) {
+        const requestId = ++historyRequestId;
+        detailHistory.open = false;
+        detailHistoryList.replaceChildren();
+        detailHistoryEmpty.hidden = true;
+        detailHistoryError.hidden = true;
+
+        try {
+          const response = await fetch(`/api/inspections/${encodeURIComponent(inspectionId)}/records`);
+          const records = await response.json();
+          if (!response.ok) throw new Error(records.error || '변경 이력을 불러오지 못했습니다.');
+          if (requestId !== historyRequestId || activeDetailInspectionId !== inspectionId) return;
+
+          detailHistoryEmpty.hidden = records.length > 0;
+          detailHistoryList.replaceChildren(...records.map((record) => {
+            const item = document.createElement('li');
+            // 저장 시각, 기록 버전, 판정, 중량, 저장한 사람, 변경 사유를 글자로 한 줄에 적습니다.
+            const weight = record.weight_g === null ? '미측정' : `${record.weight_g}g`;
+            item.textContent = [
+              record.recorded_at,
+              `기록 버전 ${record.content_version}`,
+              decisionLabels[record.decision] || record.decision,
+              weight,
+              record.user_id,
+              record.change_reason,
+            ].join(' · ');
+            return item;
+          }));
+        } catch (error) {
+          if (requestId !== historyRequestId) return;
+          detailHistoryError.textContent = error.message;
+          detailHistoryError.hidden = false;
+        }
+      }
+
+      // 4번 탭: 지금 고른 판정과 불량에 맞춰 버튼의 켜짐 표시를 그립니다.
+      function renderJudgmentButtons() {
+        detailDecisionButtons.forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.decision === judgmentDecision));
+        });
+        detailDefectButtons.forEach((button) => {
+          button.setAttribute('aria-pressed', String(judgmentDefects.has(button.dataset.defect)));
+        });
+      }
+
+      // 고른 탭에 표시를 합니다. 2번 탭은 판독 결과를, 3번 탭은 검사기준 원문을, 4번 탭은 내 판단을 보여 줍니다.
+      function selectDetailTab(index, updateAddress = true) {
+        detailTabs.forEach((tab, tabIndex) => {
+          tab.setAttribute('aria-selected', String(tabIndex === index));
+        });
+        detailPanel.setAttribute('aria-labelledby', detailTabs[index].id);
+        detailPhotoMeasurement.hidden = index !== 0;
+        detailGeminiResult.hidden = index !== 1;
+        detailEvidence.hidden = index !== 2;
+        detailJudgment.hidden = index !== 3;
+        // 3번 탭은 열 때마다 상태를 다시 묻고 새로 그립니다.
+        evidenceRequestId += 1;
+        if (index === 2 && activeDetailInspectionId) void loadEvidenceTab(activeDetailInspectionId);
+        if (index === 1 && activeDetailInspectionId) {
+          void loadGeminiResult(activeDetailInspectionId);
+        } else {
+          geminiResultRequestId += 1;
+          clearTimeout(geminiPollTimer);
+          geminiPollTimer = null;
+        }
+        // 2번 탭이면 주소 끝에 ?tab=2, 4번 탭이면 ?tab=4를 붙여 둡니다(새로고침해도 그 탭).
+        if (updateAddress) {
+          const query = new URLSearchParams(window.location.search);
+          if (index === 1) query.set('tab', '2');
+          else if (index === 3) query.set('tab', '4');
+          else query.delete('tab');
+          const search = query.toString();
+          history.replaceState({}, '', `${window.location.pathname}${search ? `?${search}` : ''}`);
+        }
+      }
+
+      // 3번 탭: 상태 주소로 검사기준 버전을 받아 "검사기준 원문 읽기 · Rev.A" 칸을 접어 둡니다.
+      async function loadEvidenceTab(inspectionId) {
+        const requestId = ++evidenceRequestId;
+        evidenceRevision = '';
+        standardTextLoadedRevision = '';
+        detailStandardDetails.open = false;
+        detailStandardText.textContent = '';
+        detailStandardError.hidden = true;
+        detailEvidenceError.hidden = true;
+        detailStandardSummary.textContent = '검사기준 원문 읽기';
+        detailEvidenceAsk.disabled = true;
+        detailEvidenceGuide.hidden = true;
+        detailEvidenceFailure.hidden = true;
+        detailEvidenceAnswer.hidden = true;
+        detailEvidenceQuestionDetails.hidden = true;
+        detailEvidencePrompt.disabled = true;
+        void loadEvidencePromptOptions(requestId);
+
+        try {
+          const response = await fetch(`/api/inspections/${encodeURIComponent(inspectionId)}/evidence`);
+          const status = await response.json();
+          if (!response.ok) throw new Error(status.error || '검사기준 정보를 불러오지 못했습니다.');
+          if (requestId !== evidenceRequestId || activeDetailInspectionId !== inspectionId) return;
+
+          evidenceRevision = status.revision;
+          detailStandardSummary.textContent = `검사기준 원문 읽기 · ${status.revision}`;
+
+          // "근거 확인" 버튼을 끄는 때와 안내 글: 위에서부터 먼저 맞는 것을 씁니다.
+          let guide = '';
+          if (status.mode === 'off') {
+            guide = 'NotebookLM 근거 대조가 꺼져 있습니다(NOTEBOOKLM_MODE=off). 기준 원문을 직접 읽고 판단하세요.';
+          } else if (!status.has_result) {
+            guide = '2번 탭에서 판독 결과를 먼저 준비하세요. 결과가 생기면 근거를 볼 수 있습니다.';
+          } else if (status.stale) {
+            guide = '2번 탭에서 다시 판독해 주세요. 이전 결과로는 근거를 확인할 수 없습니다.';
+          }
+          detailEvidenceGuide.textContent = guide;
+          detailEvidenceGuide.hidden = guide === '';
+          detailEvidenceAsk.disabled = guide !== '' || evidenceAsking;
+
+          // 최신 판독 결과로 이미 물은 답이 있으면 바로 보여 줍니다.
+          if (status.query) renderEvidenceAnswer(status.query);
+        } catch (error) {
+          if (requestId !== evidenceRequestId) return;
+          detailEvidenceError.textContent = error.message;
+          detailEvidenceError.hidden = false;
+        }
+      }
+
+      // 근거 질문 고르는 칸: 설정 화면과 같은 목록(기본 원문 v1~v3 다음에 수정본)이고 처음 값은 v3 기본 원문입니다.
+      async function loadEvidencePromptOptions(requestId) {
+        try {
+          const response = await fetch('/api/prompts?kind=notebooklm');
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || '근거 질문을 불러오지 못했습니다.');
+          if (requestId !== evidenceRequestId) return;
+
+          detailEvidencePrompt.replaceChildren(...result.prompts.map((prompt) => {
+            const option = document.createElement('option');
+            option.value = prompt.name;
+            option.textContent = prompt.name;
+            return option;
+          }));
+          detailEvidencePrompt.value = result.default || 'v3';
+          detailEvidencePrompt.disabled = evidenceAsking;
+        } catch (error) {
+          if (requestId !== evidenceRequestId) return;
+          detailEvidencePrompt.replaceChildren();
+          detailEvidencePrompt.disabled = true;
+        }
+      }
+
+      // 사용한 근거 질문 이름: 기본 원문은 "v3 · 기본 원문", 수정본은 날짜 없이 "v3 · 저장한 수정본"
+      function describeEvidencePrompt(name) {
+        const edited = /^(v[1-3]) · 수정본 /.exec(name);
+        return edited ? `${edited[1]} · 저장한 수정본` : `${name} · 기본 원문`;
+      }
+
+      // 답 상자: 답 글은 HTML이 아니라 글자로 넣고, 그 아래에 인용한 소스 개수를 적습니다. 모의 답이면 노란 표시를 함께 보입니다.
+      function renderEvidenceAnswer(query) {
+        detailEvidenceFailure.hidden = true;
+        // 접힌 "NotebookLM에 보낸 질문 보기": 보낸 질문 전체와 사용한 근거 질문
+        detailEvidenceQuestion.textContent = query.question;
+        detailEvidenceQuestionPrompt.textContent = `사용한 근거 질문: ${describeEvidencePrompt(query.prompt_name)}`;
+        detailEvidenceQuestionDetails.open = false;
+        detailEvidenceQuestionDetails.hidden = false;
+        detailEvidenceMock.hidden = query.mode !== 'mock';
+        detailEvidenceAnswerText.textContent = query.answer;
+        const count = Array.isArray(query.sources) ? query.sources.length : 0;
+        detailEvidenceSources.textContent = `인용한 소스 ${count}개`;
+        detailEvidenceSources.hidden = false;
+        detailEvidenceAnswer.hidden = false;
+      }
+
+      // "근거 확인": 근거 질문 고르는 칸이 생기기 전에는 v3 기본 원문으로 묻습니다.
+      async function askEvidence() {
+        const inspectionId = activeDetailInspectionId;
+        if (!inspectionId || evidenceAsking) return;
+        evidenceAsking = true;
+        detailEvidenceAsk.disabled = true;
+        detailEvidencePrompt.disabled = true;
+        detailEvidenceQuestionDetails.hidden = true;
+        detailEvidenceFailure.hidden = true;
+        detailEvidenceMock.hidden = true;
+        detailEvidenceSources.hidden = true;
+        detailEvidenceAnswerText.textContent = 'NotebookLM에서 검사기준을 찾는 중입니다.';
+        detailEvidenceAnswer.hidden = false;
+
+        try {
+          const response = await fetch(`/api/inspections/${encodeURIComponent(inspectionId)}/evidence`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: detailEvidencePrompt.value || 'v3' }),
+          });
+          const body = await response.json();
+          if (!response.ok || body.error) throw new Error(body.error || '근거를 확인하지 못했습니다.');
+          if (activeDetailInspectionId !== inspectionId || detailTabs[2].getAttribute('aria-selected') !== 'true') return;
+          renderEvidenceAnswer(body);
+          detailEvidenceAsk.disabled = false;
+          detailEvidencePrompt.disabled = false;
+        } catch (error) {
+          if (activeDetailInspectionId !== inspectionId || detailTabs[2].getAttribute('aria-selected') !== 'true') return;
+          detailEvidenceAnswer.hidden = true;
+          detailEvidenceFailure.textContent = `근거 확인 실패: ${error.message}`;
+          detailEvidenceFailure.hidden = false;
+          detailEvidenceAsk.disabled = false;
+          detailEvidencePrompt.disabled = false;
+        } finally {
+          evidenceAsking = false;
+        }
+      }
+
+      // 접힌 원문 칸을 펼치면 그 기준 버전의 원문 글을 받아 글자로 보여 줍니다.
+      async function loadStandardText() {
+        if (!evidenceRevision || standardTextLoadedRevision === evidenceRevision) return;
+        const requestId = evidenceRequestId;
+        const revision = evidenceRevision;
+        detailStandardError.hidden = true;
+        detailStandardText.textContent = '원문을 불러오는 중입니다.';
+
+        try {
+          const response = await fetch(`/api/standards/${encodeURIComponent(revision)}/text`);
+          const body = await response.json();
+          if (!response.ok) throw new Error(body.error || '검사기준 원문을 불러오지 못했습니다.');
+          if (requestId !== evidenceRequestId) return;
+
+          detailStandardText.textContent = body.text;
+          standardTextLoadedRevision = revision;
+        } catch (error) {
+          if (requestId !== evidenceRequestId) return;
+          detailStandardText.textContent = '';
+          detailStandardError.textContent = error.message;
+          detailStandardError.hidden = false;
+        }
+      }
+
+      // 2번 탭: 판독 상태와 결과를 묻습니다. 판독 중이면 3초마다 다시 묻습니다.
+      async function loadGeminiResult(inspectionId) {
+        const requestId = ++geminiResultRequestId;
+        clearTimeout(geminiPollTimer);
+        geminiPollTimer = null;
+        detailGeminiFields.replaceChildren();
+        detailGeminiStale.hidden = true;
+        detailGeminiBadge.hidden = true;
+        detailGeminiState.textContent = '판독 상태를 불러오는 중입니다.';
+        detailGeminiState.hidden = false;
+
+        try {
+          const response = await fetch(`/api/inspections/${encodeURIComponent(inspectionId)}/gemini`);
+          const status = await response.json();
+          if (!response.ok) throw new Error(status.error || '판독 결과를 불러오지 못했습니다.');
+          if (
+            requestId !== geminiResultRequestId ||
+            activeDetailInspectionId !== inspectionId ||
+            detailTabs[1].getAttribute('aria-selected') !== 'true'
+          ) return;
+
+          if (status.state === 'running') {
+            detailGeminiState.textContent = '판독 중';
+            detailGeminiState.hidden = false;
+            geminiPollTimer = setTimeout(() => void loadGeminiResult(inspectionId), 3000);
+          } else if (status.state === 'failed') {
+            detailGeminiState.textContent = `판독 실패: ${status.error || '판독하지 못했습니다.'}`;
+            detailGeminiState.hidden = false;
+          } else {
+            detailGeminiState.hidden = true;
+          }
+
+          const hasResults = Array.isArray(status.results) && status.results.length > 0;
+          renderGeminiComparison(status.results || []);
+          detailGeminiRequest.textContent = hasResults ? 'AI 재판독 요청' : 'AI 판독 요청';
+          detailGeminiRequest.disabled = status.state === 'running' || !detailGeminiOptionsReady;
+          // 배지: 위에서부터 먼저 맞는 것을 씁니다.
+          const badge = status.state === 'running'
+            ? '판독 중'
+            : status.state === 'failed'
+              ? '판독 실패'
+              : !hasResults
+                ? '결과 없음'
+                : status.stale
+                  ? '다시 판독 필요'
+                  : (status.link && (status.link.status === 'REVIEW_NEEDED_BY_USER' || status.link.status === 'MOCK_REVIEW_NEEDED'))
+                    ? '검토 필요'
+                    : '확인할 결과';
+          detailGeminiBadge.classList.toggle('gemini-result-badge-review', badge === '검토 필요');
+          detailGeminiBadge.textContent = badge;
+          detailGeminiBadge.hidden = false;
+
+          detailGeminiStale.hidden = !status.stale;
+          const latest = status.results?.[0];
+          if (!latest) {
+            const empty = document.createElement('p');
+            empty.className = 'gemini-result-message';
+            empty.textContent = '아직 판독한 결과가 없습니다.';
+            detailGeminiFields.append(empty);
+            return;
+          }
+
+          // 가장 최근 결과 6항목. 판정은 크게, OK·NG·HOLD는 정상·불량·보류로 씁니다.
+          const labels = [
+            ['판정', latest.result['판정']],
+            ['불량유형', latest.result['불량유형']],
+            ['관찰·수치 근거', latest.result['관찰·수치 근거']],
+            ['적용 기준과 출처', latest.result['적용 기준과 출처']],
+            ['권고 조치', latest.result['권고 조치']],
+            ['사람 승인 필요 여부', latest.result['사람 승인 필요 여부']],
+          ];
+          const fields = document.createElement('dl');
+          fields.className = 'gemini-result-fields';
+          labels.forEach(([label, value], index) => {
+            const row = document.createElement('div');
+            if (index === 0) row.classList.add('gemini-decision');
+            const term = document.createElement('dt');
+            term.textContent = label;
+            const description = document.createElement('dd');
+            description.textContent = label === '판정'
+              ? ({ OK: '정상', NG: '불량', HOLD: '보류' }[value] || value)
+              : value;
+            row.append(term, description);
+            fields.append(row);
+          });
+          detailGeminiFields.replaceChildren(fields);
+        } catch (error) {
+          if (requestId !== geminiResultRequestId) return;
+          detailGeminiRequest.disabled = false;
+          detailGeminiState.textContent = error.message || '판독 결과를 불러오지 못했습니다.';
+          detailGeminiState.hidden = false;
+        }
+      }
+
+      // 2번 탭 판독 조건: 지시문 목록은 설정 화면과 같습니다(수정본 포함). 처음 값은 등록 때 고른 기준과 v3입니다.
+      async function loadDetailPromptOptions(inspectionId) {
+        const requestId = ++detailPromptOptionsRequestId;
+        try {
+          const response = await fetch('/api/prompts');
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Gemini 지시문을 불러오지 못했습니다.');
+          if (requestId !== detailPromptOptionsRequestId || activeDetailInspectionId !== inspectionId) return;
+          detailGeminiPrompt.replaceChildren(...result.prompts.map((prompt) => {
+            const option = document.createElement('option');
+            option.value = prompt.name;
+            option.textContent = prompt.name;
+            return option;
+          }));
+          detailGeminiRevision.value = activeDetailRevision;
+          detailGeminiPrompt.value = result.default || 'v3';
+          detailGeminiRevision.disabled = false;
+          detailGeminiPrompt.disabled = false;
+          detailGeminiOptionsReady = true;
+          detailGeminiRequest.disabled = detailGeminiBadge.textContent === '판독 중';
+        } catch (error) {
+          if (requestId !== detailPromptOptionsRequestId || activeDetailInspectionId !== inspectionId) return;
+          detailGeminiRequestError.textContent = error.message || 'Gemini 지시문을 불러오지 못했습니다.';
+          detailGeminiRequestError.hidden = false;
+        }
+      }
+
+      // 판독 결과가 두 개 이상이면 "판독 이력과 결과 비교" 칸을 보여 줍니다.
+      function renderGeminiComparison(results) {
+        if (!Array.isArray(results) || results.length < 2) {
+          detailGeminiComparison.hidden = true;
+          detailGeminiComparisonResults = [];
+          detailGeminiComparisonResultIds = '';
+          detailGeminiCompareLeft.replaceChildren();
+          detailGeminiCompareRight.replaceChildren();
+          detailGeminiComparisonOutput.replaceChildren();
+          return;
+        }
+
+        // 결과 목록이 그대로면 고른 두 결과를 유지합니다(판독 중 다시 물을 때 고른 것이 풀리지 않게).
+        const resultIds = results.map((record) => record.result_id).join('|');
+        const unchangedSelection = resultIds === detailGeminiComparisonResultIds;
+        const previousLeft = unchangedSelection ? detailGeminiCompareLeft.value : results[0].result_id;
+        const previousRight = unchangedSelection ? detailGeminiCompareRight.value : results[1].result_id;
+        detailGeminiComparisonResultIds = resultIds;
+        detailGeminiComparisonResults = results;
+        const options = results.map((record) => {
+          const option = document.createElement('option');
+          option.value = record.result_id;
+          option.textContent = `${record.instruction_name} · ${record.created_at}`;
+          return option;
+        });
+        detailGeminiCompareLeft.replaceChildren(...options.map((option) => option.cloneNode(true)));
+        detailGeminiCompareRight.replaceChildren(...options.map((option) => option.cloneNode(true)));
+        detailGeminiCompareLeft.value = results.some((record) => record.result_id === previousLeft)
+          ? previousLeft
+          : results[0].result_id;
+        detailGeminiCompareRight.value = results.some((record) => record.result_id === previousRight)
+          ? previousRight
+          : results[1].result_id;
+        if (detailGeminiCompareLeft.value === detailGeminiCompareRight.value) {
+          detailGeminiCompareRight.value = results.find((record) => record.result_id !== detailGeminiCompareLeft.value).result_id;
+        }
+        detailGeminiComparison.hidden = false;
+        renderGeminiComparisonTable();
+      }
+
+      // 고른 두 결과의 6항목을 나란히 보여 줍니다.
+      function renderGeminiComparisonTable() {
+        const left = detailGeminiComparisonResults.find((record) => record.result_id === detailGeminiCompareLeft.value);
+        const right = detailGeminiComparisonResults.find((record) => record.result_id === detailGeminiCompareRight.value);
+        if (!left || !right) return;
+
+        const table = document.createElement('table');
+        table.className = 'gemini-comparison-table';
+        const head = document.createElement('thead');
+        const headerRow = document.createElement('tr');
+        const blankHeader = document.createElement('th');
+        blankHeader.scope = 'col';
+        headerRow.append(blankHeader);
+        [left, right].forEach((record) => {
+          const header = document.createElement('th');
+          header.scope = 'col';
+          header.textContent = `${record.instruction_name} · ${record.created_at}`;
+          headerRow.append(header);
+        });
+        head.append(headerRow);
+        const body = document.createElement('tbody');
+        ['판정', '불량유형', '관찰·수치 근거', '적용 기준과 출처', '권고 조치', '사람 승인 필요 여부'].forEach((key) => {
+          const row = document.createElement('tr');
+          const heading = document.createElement('th');
+          heading.scope = 'row';
+          heading.textContent = key;
+          row.append(heading);
+          [left, right].forEach((record) => {
+            const cell = document.createElement('td');
+            const value = record.result[key];
+            cell.textContent = key === '판정'
+              ? ({ OK: '정상', NG: '불량', HOLD: '보류' }[value] || value)
+              : value;
+            row.append(cell);
+          });
+          body.append(row);
+        });
+        table.append(head, body);
+        detailGeminiComparisonOutput.replaceChildren(table);
+      }
+
+      // 검사 등록 화면: 제품 목록을 받아 고르는 칸을 채우고, 검사일시에 지금 한국 시각을 넣습니다.
+      async function loadInspectionFields() {
+        try {
+          const response = await fetch('/api/products');
+          const products = await response.json();
+          if (!response.ok) throw new Error(products.error || '제품 목록을 불러오지 못했습니다.');
+          productSelect.replaceChildren(...products.map((product) => {
+            const option = document.createElement('option');
+            option.value = product.product_id;
+            option.textContent = product.label;
+            return option;
+          }));
+          const now = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+          }).formatToParts(new Date()).reduce((parts, part) => ({ ...parts, [part.type]: part.value }), {});
+          document.querySelector('#inspection-date').value = `${now.year}-${now.month}-${now.day}T${now.hour}:${now.minute}:${now.second}`;
+          await loadWeightRange();
+        } catch (error) {
+          weightRange.textContent = error.message || '제품과 검사기준을 불러오지 못했습니다.';
+        }
+      }
+
+      // 고른 제품과 검사기준의 중량 범위를 한 줄로 보여 줍니다.
+      async function loadWeightRange() {
+        if (!productSelect.value) return;
+        try {
+          const response = await fetch(`/api/standards/${revisionSelect.value}`);
+          const standard = await response.json();
+          if (!response.ok) throw new Error(standard.error || '검사기준을 불러오지 못했습니다.');
+          const range = standard.weight_g[productSelect.value];
+          weightRange.textContent = `기준 중량: ${range.min}~${range.max}g`;
+        } catch (error) {
+          weightRange.textContent = error.message || '검사기준을 불러오지 못했습니다.';
+        }
+      }
+
+      // 지금 주소에 맞는 화면 하나만 보여 줍니다.
+      function renderScreen() {
+        const route = window.location.pathname;
+        newInspectionLink.hidden = true;
+        inspectionNewView.hidden = true;
+        inspectionDetailView.hidden = true;
+        homeView.hidden = true;
+        settingsView.hidden = true;
+        // 상세 화면을 떠나면 판독 상태 묻기를 멈춥니다.
+        if (!/^\/inspections\/[^/]+$/.test(route) || route === '/inspections/new') {
+          geminiResultRequestId += 1;
+          evidenceRequestId += 1;
+          detailPromptOptionsRequestId += 1;
+          clearTimeout(geminiPollTimer);
+          geminiPollTimer = null;
+          activeDetailInspectionId = '';
+          detailPromptOptionsInspectionId = '';
+          detailGeminiOptionsReady = false;
+        }
+        let title = '품질 현황';
+        if (route === '/inspections/new') title = '검사 등록';
+        else if (/^\/inspections\/[^/]+$/.test(route)) title = '검사 상세';
+        else if (route === '/settings') title = '설정';
+        else if (route !== '/') {
+          screenTitle.hidden = true;
+          notFoundView.hidden = false;
+          return;
+        }
+        screenTitle.textContent = title;
+        screenTitle.hidden = false;
+        notFoundView.hidden = true;
+        const isNewInspection = route === '/inspections/new';
+        const isHome = route === '/';
+        newInspectionLink.hidden = !isHome;
+        homeView.hidden = !isHome;
+        if (isHome) loadHomeSummary();
+        const isSettings = route === '/settings';
+        settingsView.hidden = !isSettings;
+        if (isSettings) {
+          loadStorageStatus();
+          loadPrompts();
+          loadEvidencePrompts();
+        }
+        inspectionNewView.hidden = !isNewInspection;
+        const isDetail = !isNewInspection && /^\/inspections\/[^/]+$/.test(route);
+        inspectionDetailView.hidden = !isDetail;
+        if (isNewInspection) loadInspectionFields();
+        if (isDetail) loadInspectionDetail(route);
+      }
+
+      function showApp(user) {
+        loginBox.hidden = true;
+        appScreen.hidden = false;
+        headerActions.hidden = false;
+        yellowNotice.hidden = false;
+        appFooter.hidden = false;
+        headerUser.textContent = `${user.username} (${roleLabels[user.role] || user.role})`;
+        renderScreen();
+      }
+
+      // 주소를 방문 기록에 더하고 화면만 바꿉니다.
+      function navigate(path) {
+        if (window.location.pathname !== path) history.pushState({}, '', path);
+        renderScreen();
+      }
+
+      function showLoginError(message) {
+        loginError.textContent = message;
+        loginError.hidden = false;
+      }
+
+      // 페이지를 열면 로그인 상태를 묻고, 이미 로그인했으면 로그인 상자를 숨깁니다.
+      async function checkLogin() {
+        try {
+          const response = await fetch('/api/session');
+          const result = await response.json();
+          if (!response.ok) {
+            throw new Error(result.error || '로그인 상태를 확인하지 못했습니다.');
+          }
+          if (result.user) showApp(result.user);
+        } catch (error) {
+          showLoginError(error.message || '로그인 상태를 확인하지 못했습니다.');
+        }
+      }
+
+      loginForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        loginError.hidden = true;
+        loginButton.disabled = true;
+
+        const formData = new FormData(loginForm);
+        try {
+          const response = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username: formData.get('username'),
+              password: formData.get('password'),
+            }),
+          });
+          const result = await response.json();
+          // 로그인 실패도 성공 상태 번호로 올 수 있어 본문의 error로 구분합니다.
+          if (!response.ok || result.error) {
+            showLoginError(result.error || '로그인 정보를 확인하세요.');
+            return;
+          }
+          showApp(result.user);
+        } catch (error) {
+          showLoginError(error.message || '서버와 통신할 수 없습니다.');
+        } finally {
+          loginButton.disabled = false;
+        }
+      });
+
+      // 사이트 안 링크(data-link)는 페이지를 새로 불러오지 않고 화면만 바꿉니다.
+      document.addEventListener('click', (event) => {
+        // data-route가 붙은 버튼(예: "사진 등록")도 새로고침 없이 화면을 바꿉니다.
+        const routeButton = event.target.closest('[data-route]');
+        if (routeButton) {
+          navigate(routeButton.dataset.route);
+          return;
+        }
+        const link = event.target.closest('a[data-link]');
+        if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        navigate(link.getAttribute('href'));
+      });
+
+      function readImageAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('사진을 읽지 못했습니다.'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // 사진을 고르면 고른 순서대로 작게 미리 보여 줍니다. 다시 고르면 새로 고른 사진으로 바꿉니다.
+      imageInput.addEventListener('change', async () => {
+        const selectionVersion = ++imageSelectionVersion;
+        selectedImageDataUrls = [];
+        imagePreviews.replaceChildren();
+        const files = [...imageInput.files];
+        // 사진을 다 읽을 때까지 등록 버튼을 꺼 둡니다.
+        inspectionSubmit.disabled = files.length > 0;
+        try {
+          const dataUrls = await Promise.all(files.map(readImageAsDataUrl));
+          if (selectionVersion !== imageSelectionVersion) return;
+          selectedImageDataUrls = dataUrls;
+          dataUrls.forEach((dataUrl, index) => {
+            const image = document.createElement('img');
+            image.src = dataUrl;
+            image.alt = `선택한 사진 ${index + 1}`;
+            imagePreviews.append(image);
+          });
+        } catch (error) {
+          if (selectionVersion !== imageSelectionVersion) return;
+          imagePreviews.textContent = error.message || '사진을 읽지 못했습니다.';
+        } finally {
+          if (selectionVersion === imageSelectionVersion) inspectionSubmit.disabled = false;
+        }
+      });
+
+      // "검사 등록": 입력과 사진을 한 번에 보내고, 저장되면 그 검사의 상세 화면으로 갑니다.
+      inspectionForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        inspectionSubmitError.hidden = true;
+        if (!inspectionForm.reportValidity()) return;
+        if (selectedImageDataUrls.length === 0) {
+          inspectionSubmitError.textContent = '사진을 골라 주세요.';
+          inspectionSubmitError.hidden = false;
+          return;
+        }
+
+        inspectionSubmit.disabled = true;
+        const weightValue = document.querySelector('#inspection-weight').value;
+        const dateValue = document.querySelector('#inspection-date').value;
+        const payload = {
+          product_id: productSelect.value,
+          // 날짜·시간 칸 값을 "YYYY-MM-DD HH:MM:SS"로 바꾸고, 초가 없으면 00을 채웁니다.
+          inspected_at: `${dateValue.replace('T', ' ')}${dateValue.length === 16 ? ':00' : ''}`,
+          revision: revisionSelect.value,
+          weight_g: weightValue === '' ? null : Number(weightValue),
+          memo: document.querySelector('#inspection-memo').value,
+          images: selectedImageDataUrls,
+        };
+
+        try {
+          const response = await fetch('/api/inspections', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const result = await response.json();
+          if (!response.ok || result.error) {
+            throw new Error(result.error || '검사를 등록하지 못했습니다.');
+          }
+          // 등록이 끝나면 바로 판독을 시작합니다(검사기준은 등록 때 고른 것, 지시문은 v3).
+          // 판독 시작이 거절되거나 실패해도 등록은 그대로 두고 상세 2번 탭을 엽니다.
+          try {
+            const geminiResponse = await fetch(`/api/inspections/${encodeURIComponent(result.inspection_id)}/gemini`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ revision: result.revision, prompt: 'v3' }),
+            });
+            await geminiResponse.json();
+          } catch {
+            // 판독 시작에 실패해도 이미 등록한 검사는 유지합니다.
+          }
+          navigate(`/inspections/${encodeURIComponent(result.inspection_id)}?tab=2`);
+        } catch (error) {
+          inspectionSubmitError.textContent = error.message || '검사를 등록하지 못했습니다.';
+          inspectionSubmitError.hidden = false;
+        } finally {
+          inspectionSubmit.disabled = false;
+        }
+      });
+
+      detailTabs.forEach((tab, index) => tab.addEventListener('click', () => selectDetailTab(index)));
+      // 4번 탭: 판정은 셋 가운데 하나만, 불량은 눌러서 켜고 끕니다.
+      detailDecisionButtons.forEach((button) => button.addEventListener('click', () => {
+        judgmentDecision = button.dataset.decision;
+        renderJudgmentButtons();
+      }));
+      detailDefectButtons.forEach((button) => button.addEventListener('click', () => {
+        const code = button.dataset.defect;
+        if (judgmentDefects.has(code)) judgmentDefects.delete(code);
+        else judgmentDefects.add(code);
+        renderJudgmentButtons();
+      }));
+      detailEvidenceAsk.addEventListener('click', () => void askEvidence());
+      detailStandardDetails.addEventListener('toggle', () => {
+        if (detailStandardDetails.open) void loadStandardText();
+      });
+
+      // 2번 탭 판독 버튼: 고른 검사기준과 지시문으로 판독을 시작합니다. 거절되면 그 문장을 버튼 가까이에 보여 줍니다.
+      detailGeminiRequest.addEventListener('click', async () => {
+        if (!activeDetailInspectionId || !detailGeminiOptionsReady) return;
+        detailGeminiRequestError.hidden = true;
+        detailGeminiRequest.disabled = true;
+        try {
+          const response = await fetch(`/api/inspections/${encodeURIComponent(activeDetailInspectionId)}/gemini`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ revision: detailGeminiRevision.value, prompt: detailGeminiPrompt.value }),
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || '판독을 시작하지 못했습니다.');
+          await loadGeminiResult(activeDetailInspectionId);
+        } catch (error) {
+          detailGeminiRequestError.textContent = error.message || '판독을 시작하지 못했습니다.';
+          detailGeminiRequestError.hidden = false;
+        } finally {
+          if (!geminiPollTimer) detailGeminiRequest.disabled = false;
+        }
+      });
+
+      // 비교 칸: 두 고르는 칸이 같은 결과를 가리키지 않게 합니다.
+      detailGeminiCompareLeft.addEventListener('change', () => {
+        if (detailGeminiCompareLeft.value === detailGeminiCompareRight.value) {
+          const other = [...detailGeminiCompareRight.options].find((option) => option.value !== detailGeminiCompareLeft.value);
+          if (other) detailGeminiCompareRight.value = other.value;
+        }
+        renderGeminiComparisonTable();
+      });
+
+      detailGeminiCompareRight.addEventListener('change', () => {
+        if (detailGeminiCompareRight.value === detailGeminiCompareLeft.value) {
+          const other = [...detailGeminiCompareLeft.options].find((option) => option.value !== detailGeminiCompareRight.value);
+          if (other) detailGeminiCompareLeft.value = other.value;
+        }
+        renderGeminiComparisonTable();
+      });
+
+      // 설정: 버전을 바꾸면 그 글을 보여 주고, "수정본 저장"은 고친 글을 새 버전으로 쌓습니다(기본 원문은 그대로).
+      promptVersion.addEventListener('change', showSelectedPrompt);
+
+      savePromptButton.addEventListener('click', async () => {
+        const selected = promptRecords.find((prompt) => prompt.name === promptVersion.value);
+        const base = selected?.name.match(/^v[1-3]/)?.[0];
+        if (!base) {
+          promptMessage.textContent = '저장할 지시문 버전을 확인하세요.';
+          return;
+        }
+        savePromptButton.disabled = true;
+        promptMessage.textContent = '수정본을 저장하고 있습니다.';
+        try {
+          const response = await fetch('/api/prompts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ base, text: promptText.value }),
+          });
+          const saved = await response.json();
+          if (!response.ok) throw new Error(saved.error || '수정본을 저장하지 못했습니다.');
+          await loadPrompts(saved.name);
+          promptMessage.textContent = '수정본을 저장했습니다.';
+        } catch (error) {
+          promptMessage.textContent = error.message || '수정본을 저장하지 못했습니다.';
+        } finally {
+          savePromptButton.disabled = false;
+        }
+      });
+      // 설정: 근거 질문도 같은 방식입니다. 버전을 바꾸면 그 글을 보여 주고, "수정본 저장"은 새 수정본으로 쌓습니다.
+      // 저장하면 3번 탭의 근거 질문 고르는 칸에도 그 수정본이 생깁니다.
+      evidencePromptVersion.addEventListener('change', showSelectedEvidencePrompt);
+
+      saveEvidencePromptButton.addEventListener('click', async () => {
+        const selected = evidencePromptRecords.find((prompt) => prompt.name === evidencePromptVersion.value);
+        const base = selected?.name.match(/^v[1-3]/)?.[0];
+        if (!base) {
+          evidencePromptMessage.textContent = '저장할 근거 질문 버전을 확인하세요.';
+          return;
+        }
+        saveEvidencePromptButton.disabled = true;
+        evidencePromptMessage.textContent = '수정본을 저장하고 있습니다.';
+        try {
+          const response = await fetch('/api/prompts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ base, text: evidencePromptText.value, kind: 'notebooklm' }),
+          });
+          const saved = await response.json();
+          if (!response.ok) throw new Error(saved.error || '수정본을 저장하지 못했습니다.');
+          await loadEvidencePrompts(saved.name);
+          evidencePromptMessage.textContent = '수정본을 저장했습니다.';
+        } catch (error) {
+          evidencePromptMessage.textContent = error.message || '수정본을 저장하지 못했습니다.';
+        } finally {
+          saveEvidencePromptButton.disabled = false;
+        }
+      });
+      detailThumbnails.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-image-index]');
+        if (button) showDetailImage(Number(button.dataset.imageIndex));
+      });
+
+      // "저장": 제품·검사일시·중량을 보내고, 성공하면 검사를 다시 받아 화면을 새로 그립니다.
+      detailEditForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        detailEditError.hidden = true;
+        if (!detailEditForm.reportValidity()) return;
+
+        detailEditSave.disabled = true;
+        const dateValue = document.querySelector('#detail-edit-date').value;
+        const weightValue = document.querySelector('#detail-edit-weight').value;
+        try {
+          const response = await fetch(`/api${window.location.pathname}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              product_id: document.querySelector('#detail-edit-product').value,
+              inspected_at: `${dateValue.replace('T', ' ')}${dateValue.length === 16 ? ':00' : ''}`,
+              weight_g: weightValue === '' ? null : Number(weightValue),
+            }),
+          });
+          const result = await response.json();
+          if (!response.ok || result.error) throw new Error(result.error || '저장하지 못했습니다.');
+          await loadInspectionDetail(window.location.pathname);
+        } catch (error) {
+          detailEditError.textContent = error.message || '저장하지 못했습니다.';
+          detailEditError.hidden = false;
+        } finally {
+          detailEditSave.disabled = false;
+        }
+      });
+
+      homeDate.addEventListener('change', loadHomeSummary);
+      // 숫자 카드를 누르면 그 종류만 거릅니다. 켜진 카드를 다시 누르거나 "검사 건수"를 누르면 거르기를 끕니다.
+      document.querySelectorAll('[data-home-filter]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const selected = card.dataset.homeFilter;
+          if (selected === 'all') activeHomeFilter = null;
+          else activeHomeFilter = activeHomeFilter === selected ? null : selected;
+          updateHomeFilterSelection();
+          void loadHomeInspections();
+        });
+      });
+      // 검사 카드를 누르면 그 검사의 상세 화면으로 갑니다.
+      homeInspectionList.addEventListener('click', (event) => {
+        const card = event.target.closest('button[data-inspection-id]');
+        if (card) navigate(`/inspections/${encodeURIComponent(card.dataset.inspectionId)}`);
+      });
+
+      productSelect.addEventListener('change', loadWeightRange);
+      revisionSelect.addEventListener('change', loadWeightRange);
+
+      // 브라우저의 뒤로·앞으로 가기를 누르면 그 주소에 맞는 화면으로 바꿉니다.
+      window.addEventListener('popstate', renderScreen);
+
+      // 로그아웃하면 로그인 상자를 처음 값으로 되돌려 다시 보여 줍니다.
+      logoutButton.addEventListener('click', async () => {
+        logoutButton.disabled = true;
+        try {
+          const response = await fetch('/api/logout', { method: 'POST' });
+          const result = await response.json();
+          if (!response.ok || result.error) {
+            throw new Error(result.error || '로그아웃하지 못했습니다.');
+          }
+
+          loginForm.reset();
+          loginError.textContent = '';
+          loginError.hidden = true;
+          clearHome();
+          headerUser.textContent = '';
+          headerActions.hidden = true;
+          yellowNotice.hidden = true;
+          appFooter.hidden = true;
+          appScreen.hidden = true;
+          loginBox.hidden = false;
+        } catch (error) {
+          showLoginError(error.message || '로그아웃하지 못했습니다.');
+          loginBox.hidden = false;
+        } finally {
+          logoutButton.disabled = false;
+        }
+      });
+
+      checkLogin();
+    </script>
+  </body>
+</html>
