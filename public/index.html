@@ -4,11 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>텀블러 공장 제조품질관리</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet" />
     <style>
       :root {
         font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
-        color: #19342d;
-        background: #f2f6f3;
+        color: var(--ink);
+        background: var(--glass);
       }
 
       body {
@@ -31,8 +34,8 @@
         align-items: center;
         justify-content: space-between;
         gap: 24px;
-        background: #fff;
-        border-bottom: 1px solid #d8e3dc;
+        background: var(--glass);
+        border-bottom: 1px solid var(--rule);
       }
 
       .brand-link,
@@ -64,12 +67,12 @@
       }
 
       .header-actions a {
-        color: #276447;
+        color: var(--ink);
         font-weight: 650;
       }
 
       .header-user {
-        color: #40584d;
+        color: var(--muted);
         white-space: nowrap;
       }
 
@@ -95,10 +98,10 @@
 
       .app-footer {
         padding: 18px 24px;
-        color: #52665b;
+        color: var(--muted);
         text-align: center;
-        background: #fff;
-        border-top: 1px solid #d8e3dc;
+        background: var(--glass);
+        border-top: 1px solid var(--rule);
       }
 
       .page-content {
@@ -114,10 +117,10 @@
         width: min(100% - 40px, 420px);
         box-sizing: border-box;
         padding: 36px;
-        border: 1px solid #d8e3dc;
+        border: 1px solid var(--rule);
         border-radius: 18px;
-        background: #fff;
-        box-shadow: 0 12px 34px rgb(25 52 45 / 8%);
+        background: var(--glass);
+        box-shadow: 0 12px 34px transparent;
       }
 
       h1 {
@@ -138,7 +141,7 @@
         box-sizing: border-box;
         width: 100%;
         padding: 13px 14px;
-        border: 1px solid #b9c9c0;
+        border: 1px solid var(--rule-strong);
         border-radius: 9px;
         font: inherit;
       }
@@ -151,8 +154,8 @@
       input:focus,
       select:focus,
       textarea:focus {
-        outline: 3px solid #b8d9c7;
-        border-color: #39785a;
+        outline: 3px solid var(--ng);
+        border-color: var(--ink);
       }
 
       button {
@@ -162,7 +165,7 @@
         border: 0;
         border-radius: 9px;
         color: #fff;
-        background: #276447;
+        background: var(--grad);
         font: inherit;
         font-weight: 700;
         cursor: pointer;
@@ -175,7 +178,7 @@
 
       .error-message {
         margin: 16px 0 0;
-        color: #b42318;
+        color: var(--ng);
         font-weight: 600;
       }
 
@@ -184,7 +187,7 @@
         box-sizing: border-box;
         padding: 24px;
         border-radius: 14px;
-        background: #fff;
+        background: var(--glass);
       }
 
       #app-screen h1 {
@@ -224,9 +227,9 @@
         min-height: 96px;
         box-sizing: border-box;
         padding: 18px;
-        border: 1px solid #d8e3dc;
+        border: 1px solid var(--rule);
         border-radius: 12px;
-        background: #f8faf8;
+        background: var(--glass);
         width: 100%;
         margin: 0;
         color: inherit;
@@ -236,18 +239,18 @@
       }
 
       .home-summary-card:hover {
-        background: #edf5ef;
+        background: var(--glass-2);
       }
 
       /* 켜진 숫자 카드: 굵은 테두리와 진한 바탕(마우스를 올렸을 때와 다름) */
       .home-summary-card[aria-pressed="true"] {
-        border: 3px solid #276447;
-        background: #cfe6d8;
+        border: 3px solid var(--rule-strong);
+        background: var(--glass-2);
       }
 
       .home-summary-card span {
         display: block;
-        color: #52665b;
+        color: var(--muted);
         font-weight: 650;
       }
 
@@ -271,15 +274,15 @@
         width: 100%;
         margin: 0;
         padding: 12px;
-        border: 1px solid #d8e3dc;
-        color: #19342d;
-        background: #fff;
+        border: 1px solid var(--rule);
+        color: var(--ink);
+        background: var(--glass);
         font-weight: 400;
         text-align: left;
       }
 
       .home-inspection-card:hover {
-        background: #f2f6f3;
+        background: var(--glass);
       }
 
       .home-inspection-card img,
@@ -290,7 +293,7 @@
         place-items: center;
         object-fit: cover;
         border-radius: 8px;
-        background: #edf2ee;
+        background: var(--glass);
       }
 
       .home-inspection-details {
@@ -304,7 +307,7 @@
 
       .home-list-message {
         margin: 18px 0 0;
-        color: #52665b;
+        color: var(--muted);
       }
 
       .inspection-fields {
@@ -315,8 +318,8 @@
         margin: 12px 0 0;
         padding: 12px 14px;
         border-radius: 8px;
-        color: #315b45;
-        background: #edf5ef;
+        color: var(--ink);
+        background: var(--glass-2);
         font-weight: 650;
       }
 
@@ -331,7 +334,7 @@
         width: 92px;
         height: 92px;
         object-fit: cover;
-        border: 1px solid #d8e3dc;
+        border: 1px solid var(--rule);
         border-radius: 8px;
       }
 
@@ -349,7 +352,7 @@
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        border-bottom: 1px solid #d8e3dc;
+        border-bottom: 1px solid var(--rule);
       }
 
       .inspection-tabs button {
@@ -357,13 +360,13 @@
         margin: 0;
         padding: 12px 14px;
         border-radius: 8px 8px 0 0;
-        color: #40584d;
-        background: #edf2ee;
+        color: var(--muted);
+        background: var(--glass);
       }
 
       .inspection-tabs button[aria-selected="true"] {
         color: #fff;
-        background: #276447;
+        background: var(--grad);
       }
 
       .inspection-tab-panel {
@@ -383,9 +386,9 @@
         aspect-ratio: 4 / 3;
         place-items: center;
         overflow: hidden;
-        border: 1px solid #d8e3dc;
+        border: 1px solid var(--rule);
         border-radius: 10px;
-        background: #f2f6f3;
+        background: var(--glass);
       }
 
       .detail-main-image img {
@@ -408,11 +411,11 @@
         padding: 3px;
         overflow: hidden;
         border: 2px solid transparent;
-        background: #fff;
+        background: var(--glass);
       }
 
       .detail-thumbnails button[aria-current="true"] {
-        border-color: #276447;
+        border-color: var(--ink);
       }
 
       .detail-thumbnails img {
@@ -435,7 +438,7 @@
       }
 
       .detail-values dt {
-        color: #52665b;
+        color: var(--muted);
         font-weight: 650;
       }
 
@@ -447,7 +450,7 @@
       .detail-edit {
         margin-top: 24px;
         padding-top: 18px;
-        border-top: 1px solid #d8e3dc;
+        border-top: 1px solid var(--rule);
       }
 
       .detail-edit button {
@@ -471,7 +474,7 @@
 
       .gemini-result-heading h3 { margin: 0; }
 
-      .gemini-result-badge { padding: 5px 10px; border-radius: 999px; color: #315b45; background: #edf5ef; font-size: 14px; font-weight: 750; }
+      .gemini-result-badge { padding: 5px 10px; border-radius: 999px; color: var(--ink); background: var(--glass-2); font-size: 14px; font-weight: 750; }
 
       .gemini-result-badge-review { color: #6b4e00; background: #fff3bf; }
 
@@ -483,17 +486,17 @@
 
       .gemini-result-fields { display: grid; gap: 12px; margin: 0; }
 
-      .gemini-result-fields div { padding: 14px; border: 1px solid #d8e3dc; border-radius: 10px; background: #fbfcfb; }
+      .gemini-result-fields div { padding: 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--glass); }
 
-      .gemini-result-fields dt { margin-bottom: 6px; color: #52665b; font-weight: 700; }
+      .gemini-result-fields dt { margin-bottom: 6px; color: var(--muted); font-weight: 700; }
 
       .gemini-result-fields dd { margin: 0; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 
       .gemini-result-fields .gemini-decision dd { font-size: 24px; font-weight: 800; }
 
-      .gemini-result-message { margin: 0; color: #52665b; }
+      .gemini-result-message { margin: 0; color: var(--muted); }
 
-      .gemini-comparison { display: grid; gap: 14px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #d8e3dc; }
+      .gemini-comparison { display: grid; gap: 14px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--rule); }
 
       .gemini-comparison h3 { margin: 0; }
 
@@ -504,18 +507,18 @@
       .gemini-comparison-table { width: 100%; min-width: 600px; border-collapse: collapse; }
 
       .gemini-comparison-table th,
-      .gemini-comparison-table td { padding: 12px; border: 1px solid #d8e3dc; text-align: left; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .gemini-comparison-table td { padding: 12px; border: 1px solid var(--rule); text-align: left; vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; }
 
-      .gemini-comparison-table thead th { background: #edf5ef; }
+      .gemini-comparison-table thead th { background: var(--glass-2); }
 
-      .gemini-comparison-table tbody th { width: 150px; color: #52665b; background: #fbfcfb; }
+      .gemini-comparison-table tbody th { width: 150px; color: var(--muted); background: var(--glass); }
 
       /* 3번 탭: 검사기준과 비교하기 */
       .evidence-panel { display: grid; gap: 14px; }
 
       .evidence-panel h3 { margin: 0; }
 
-      .standard-text { border: 1px solid #d8e3dc; border-radius: 10px; background: #fbfcfb; }
+      .standard-text { border: 1px solid var(--rule); border-radius: 10px; background: var(--glass); }
 
       .standard-text summary { padding: 14px; cursor: pointer; font-weight: 700; }
 
@@ -539,19 +542,19 @@
 
       .judgment-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 
-      .judgment-buttons button { width: auto; margin: 0; padding: 12px 22px; color: #40584d; background: #edf2ee; }
+      .judgment-buttons button { width: auto; margin: 0; padding: 12px 22px; color: var(--muted); background: var(--glass); }
 
       .judgment-buttons button[data-decision][aria-pressed="true"] { color: #fff; }
 
-      .judgment-buttons button[data-decision="OK"][aria-pressed="true"] { background: #2f7d4f; }
+      .judgment-buttons button[data-decision="OK"][aria-pressed="true"] { background: var(--grad); }
 
-      .judgment-buttons button[data-decision="NG"][aria-pressed="true"] { background: #c0392b; }
+      .judgment-buttons button[data-decision="NG"][aria-pressed="true"] { background: var(--ng); }
 
-      .judgment-buttons button[data-decision="HOLD"][aria-pressed="true"] { background: #d9822b; }
+      .judgment-buttons button[data-decision="HOLD"][aria-pressed="true"] { background: var(--hold); }
 
       .judgment-defects button { padding: 8px 14px; font-size: 14px; }
 
-      .judgment-defects button[aria-pressed="true"] { color: #fff; background: #3b5b8a; }
+      .judgment-defects button[aria-pressed="true"] { color: #fff; background: var(--grad); }
 
       .evidence-panel button { width: fit-content; margin: 0; padding: 10px 16px; }
 
@@ -559,9 +562,9 @@
 
       .evidence-prompt label { margin-top: 0; }
 
-      .evidence-prompt-used { margin: 0; padding: 0 14px 14px; color: #52665b; font-weight: 650; }
+      .evidence-prompt-used { margin: 0; padding: 0 14px 14px; color: var(--muted); font-weight: 650; }
 
-      .evidence-answer { display: grid; gap: 10px; padding: 14px; border: 1px solid #d8e3dc; border-radius: 10px; background: #fbfcfb; }
+      .evidence-answer { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--glass); }
 
       .evidence-answer-text { line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
 
@@ -569,7 +572,7 @@
 
       .inspection-detail-error {
         margin: 0;
-        color: #b42318;
+        color: var(--ng);
         font-weight: 600;
       }
 
@@ -582,33 +585,149 @@
         padding: 10px 16px;
         border-radius: 8px;
         color: #fff;
-        background: #276447;
+        background: var(--grad);
         font-weight: 700;
         text-decoration: none;
+      }
+
+      /* ===== 대시보드 틀 — Aurora: 보라→자홍→청록 오로라 바탕, 유리 카드, 빛나는 그라데이션 숫자 ===== */
+      :root {
+        --ink: #f5f3ff;
+        --muted: #b9b3d9;
+        --rule: rgba(255, 255, 255, 0.14);
+        --rule-strong: rgba(255, 255, 255, 0.32);
+        --glass: rgba(255, 255, 255, 0.06);
+        --glass-2: rgba(255, 255, 255, 0.11);
+        --deep: #0b0620;
+        --grad: linear-gradient(135deg, #3b82f6, #a855f7 55%, #ec4899);
+        --grad-text: linear-gradient(90deg, #00f0ff, #a855f7 50%, #ff006e);
+        --ok: #00f0ff;
+        --ng: #ff006e;
+        --hold: #a855f7;
+        --none: #4b4470;
+        font-family: 'Inter', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+        color: var(--ink);
+        background: var(--deep);
+        color-scheme: dark;
+      }
+      body { display: block; min-height: 100vh; background: transparent; }
+      /* 천천히 움직이는 오로라 바탕(움직임 줄이기 설정이면 멈춤) */
+      body::before {
+        content: '';
+        position: fixed;
+        inset: -20%;
+        z-index: -1;
+        background:
+          radial-gradient(40% 35% at 15% 10%, rgba(93, 52, 208, 0.95), transparent 72%),
+          radial-gradient(35% 30% at 85% 15%, rgba(255, 0, 110, 0.6), transparent 72%),
+          radial-gradient(45% 40% at 60% 95%, rgba(0, 240, 255, 0.42), transparent 72%),
+          radial-gradient(30% 30% at 30% 70%, rgba(168, 85, 247, 0.5), transparent 72%);
+        filter: blur(20px);
+        animation: aurora-drift 24s ease-in-out infinite alternate;
+      }
+      @keyframes aurora-drift {
+        0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+        50% { transform: translate3d(4%, -3%, 0) rotate(6deg) scale(1.08); }
+        100% { transform: translate3d(-4%, 3%, 0) rotate(-5deg) scale(1.02); }
+      }
+      @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+      input, select, textarea { color: var(--ink); background: rgba(10, 4, 30, 0.45); border-color: var(--rule-strong); border-radius: 12px; }
+      option { color: var(--ink); background: #1a1238; }
+      input:focus, select:focus, textarea:focus { outline: 2px solid var(--ok); outline-offset: 0; border-color: transparent; box-shadow: 0 0 18px rgba(0, 240, 255, 0.35); }
+      button { color: #fff; background: var(--grad); border-radius: 12px; font-weight: 700; transition: box-shadow 200ms ease, transform 200ms ease; }
+      button:hover:not(:disabled) { box-shadow: 0 0 24px rgba(168, 85, 247, 0.6); transform: translateY(-1px); }
+      a { color: #7dd3fc; }
+
+      .page-content { min-height: 100vh; }
+      .login-box { border: 1px solid var(--rule-strong); border-radius: 24px; background: rgba(20, 12, 46, 0.6); backdrop-filter: blur(18px); box-shadow: 0 0 60px rgba(168, 85, 247, 0.35); }
+      .login-box h1 { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 18px; font-weight: 700; }
+      .login-brand img { width: 40px; height: 40px; }
+
+      .app-shell { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
+      .sidebar { position: sticky; top: 0; height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; background: rgba(12, 6, 34, 0.4); backdrop-filter: blur(18px); border-right: 1px solid var(--rule); }
+      .sidebar .brand-link { min-height: 72px; box-sizing: border-box; padding: 14px 20px; gap: 12px; color: var(--ink); font-size: 17px; font-weight: 800; }
+      .sidebar .brand-link img { width: 38px; height: 38px; filter: drop-shadow(0 0 10px rgba(255, 0, 110, 0.6)); }
+      .side-nav { display: grid; gap: 6px; padding: 10px 12px; }
+      .side-nav a { padding: 12px 16px; border-radius: 12px; color: var(--muted); font-weight: 600; text-decoration: none; transition: background 200ms ease, color 200ms ease; }
+      .side-nav a:hover { color: var(--ink); background: var(--glass-2); }
+      .side-nav a[aria-current="page"] { color: #fff; background: var(--grad); box-shadow: 0 0 22px rgba(168, 85, 247, 0.55); }
+      .sidebar .app-footer { margin-top: auto; padding: 16px 20px; color: var(--muted); background: transparent; border-top: 1px solid var(--rule); font-size: 12px; text-align: left; }
+
+      .main-column { display: flex; flex-direction: column; min-width: 0; }
+      .app-header { position: sticky; top: 0; z-index: 5; min-height: 72px; padding: 12px 36px; background: rgba(12, 6, 34, 0.45); backdrop-filter: blur(18px); border-bottom: 1px solid var(--rule); }
+      .header-context { font-weight: 700; }
+      .header-actions { gap: 12px; }
+      .header-user { color: var(--ink); }
+      .header-role { padding: 4px 12px; border-radius: 999px; color: #fff; background: var(--grad); font-size: 13px; font-weight: 700; }
+      .header-role:empty { display: none; }
+      .logout-button { color: var(--ink); background: var(--glass-2); border: 1px solid var(--rule-strong); }
+      .main-content { flex: 1; padding: 28px 36px 48px; }
+      /* 수업 문서가 정한 "노란 안내 상자"라서 노란 바탕은 그대로 둡니다. */
+      .yellow-notice { margin-bottom: 28px; padding: 14px 18px; border: 0; border-radius: 14px; }
+
+      #app-screen { width: 100%; max-width: 1280px; padding: 0; background: transparent; }
+      #app-screen h1 { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      #settings-view, #inspection-new-view, #inspection-detail-view, #not-found-view { padding: 28px; border: 1px solid var(--rule); border-radius: 22px; background: rgba(20, 12, 46, 0.42); backdrop-filter: blur(16px); }
+      #not-found-view { margin-top: 24px; }
+
+      #home-view { margin-top: 20px; }
+      .home-toolbar { display: flex; align-items: center; gap: 12px; }
+      .home-toolbar label { margin: 0; color: var(--muted); }
+      .home-toolbar input { width: auto; max-width: 220px; padding: 9px 14px; }
+      .home-summary-cards { gap: 16px; margin-top: 20px; }
+      .home-summary-card { position: relative; overflow: hidden; min-height: 150px; padding: 22px; border: 1px solid var(--rule); border-radius: 22px; color: var(--ink); background: rgba(20, 12, 46, 0.42); backdrop-filter: blur(16px); transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 250ms ease; }
+      .home-summary-card:hover { background: rgba(20, 12, 46, 0.7); transform: translateY(-4px); box-shadow: 0 0 30px rgba(168, 85, 247, 0.45); }
+      .home-summary-card[aria-pressed="true"] { border: 1px solid var(--ok); background: rgba(20, 12, 46, 0.7); box-shadow: 0 0 30px rgba(0, 240, 255, 0.45); }
+      .home-summary-card span { color: var(--muted); font-size: 14px; }
+      .home-summary-card strong { margin-top: 6px; font-size: 64px; font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 16px rgba(168, 85, 247, 0.55)); }
+      .home-summary-card small { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }
+      .card-ng strong { background: none; color: var(--ng); text-shadow: 0 0 20px var(--ng); filter: none; }
+
+      .dashboard-panels { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr); gap: 16px; margin-top: 16px; align-items: start; }
+      .dashboard-panel { padding: 24px; border: 1px solid var(--rule); border-radius: 22px; background: rgba(20, 12, 46, 0.42); backdrop-filter: blur(16px); }
+      .dashboard-panel h2 { margin: 0 0 18px; font-size: 18px; }
+      .dashboard-panel .home-inspection-list { margin-top: 0; }
+      .home-inspection-card { border: 1px solid var(--rule); border-radius: 16px; color: var(--ink); background: var(--glass); }
+      .home-inspection-card:hover { background: var(--glass-2); box-shadow: 0 0 20px rgba(0, 240, 255, 0.25); }
+      .home-inspection-card img, .home-inspection-card .no-photo { border-radius: 12px; background: var(--glass-2); }
+
+      .decision-chart { display: grid; justify-items: center; gap: 22px; }
+      .decision-donut { position: relative; width: 200px; height: 200px; border-radius: 50%; filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.55)); }
+      .decision-donut::after { content: ''; position: absolute; inset: 30px; border-radius: 50%; background: #140c2e; }
+      .decision-donut-center { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; text-align: center; }
+      .decision-donut-center strong { font-size: 44px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .decision-donut-center span { margin-top: 4px; color: var(--muted); font-size: 12px; }
+      .decision-legend { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+      .decision-legend li { display: flex; align-items: center; gap: 8px; }
+      .decision-legend i { width: 10px; height: 10px; flex: 0 0 auto; border-radius: 50%; box-shadow: 0 0 8px currentColor; }
+      .decision-legend b { margin-left: auto; font-variant-numeric: tabular-nums; }
+      .decision-message { margin: 0; color: var(--muted); }
+
+      /* 상세 화면 안쪽 버튼과 배지 */
+      .judgment-buttons button[data-decision="OK"][aria-pressed="true"] { color: var(--deep); background: var(--ok); box-shadow: 0 0 18px rgba(0, 240, 255, 0.6); }
+      .judgment-buttons button[data-decision="NG"][aria-pressed="true"] { background: var(--ng); box-shadow: 0 0 18px rgba(255, 0, 110, 0.6); }
+      .judgment-buttons button[data-decision="HOLD"][aria-pressed="true"] { background: var(--hold); box-shadow: 0 0 18px rgba(168, 85, 247, 0.6); }
+      .judgment-buttons button:not([aria-pressed="true"]) { color: var(--muted); background: var(--glass-2); }
+
+      @media (max-width: 900px) {
+        .app-shell { grid-template-columns: 1fr; }
+        .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--rule); }
+        .side-nav { grid-auto-flow: column; overflow-x: auto; }
+        .sidebar .app-footer { display: none; }
+        .dashboard-panels { grid-template-columns: 1fr; }
+        .home-summary-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .home-summary-card strong { font-size: 48px; }
+        .app-header, .main-content { padding-left: 16px; padding-right: 16px; }
       }
     </style>
   </head>
   <body>
-    <header class="app-header">
-      <a class="brand-link" href="/" data-link aria-label="텀블러 공장 제조품질관리 홈">
-        <img src="/logo.svg" alt="" />
-        <span>텀블러 공장 제조품질관리</span>
-      </a>
-      <div id="header-actions" class="header-actions" hidden>
-        <nav aria-label="주요 메뉴">
-          <a href="/settings" data-link>설정</a>
-          <span id="header-user" class="header-user"></span>
-        </nav>
-        <button id="logout-button" class="logout-button" type="button">로그아웃</button>
-      </div>
-    </header>
-
-    <aside id="yellow-notice" class="yellow-notice" hidden>
-      AI 분석 결과는 보조 자료이며 품질 담당자의 확인이 필요합니다. 최종 출하 승인은 현장 기준에 따라 별도로 진행하세요.
-    </aside>
-
-    <div class="page-content">
+    <!-- 로그인 전: 가운데 로그인 상자만 보입니다. -->
+    <div id="login-screen" class="page-content">
       <main id="login-box" class="login-box">
+        <div class="login-brand"><img src="/logo.svg" alt="" /><span>텀블러 공장 제조품질관리</span></div>
         <h1>텀블러 공장 제조품질관리</h1>
         <form id="login-form">
           <label for="username">계정</label>
@@ -628,6 +747,37 @@
           <p id="login-error" class="error-message" role="alert" hidden></p>
         </form>
       </main>
+    </div>
+
+    <!-- 로그인 뒤: 왼쪽 메뉴 + 위쪽 머리줄 + 오른쪽 내용(대시보드 틀) -->
+    <div id="app-shell" class="app-shell" hidden>
+      <aside class="sidebar">
+        <a class="brand-link" href="/" data-link aria-label="텀블러 공장 제조품질관리 홈">
+          <img src="/logo.svg" alt="" />
+          <span>텀블러 품질관리</span>
+        </a>
+        <nav class="side-nav" aria-label="주요 메뉴">
+          <a href="/" data-link data-nav="home">대시보드</a>
+          <a href="/inspections/new" data-link data-nav="new">검사 등록</a>
+          <a href="/settings" data-link data-nav="settings">설정</a>
+        </nav>
+        <footer id="app-footer" class="app-footer" hidden>텀블러 공장 품질관리 시스템입니다.</footer>
+      </aside>
+
+      <div class="main-column">
+        <header class="app-header">
+          <div class="header-context">검사 대상: 텀블러 (실버 · 화이트 · 블랙)</div>
+          <div id="header-actions" class="header-actions" hidden>
+            <span id="header-user" class="header-user"></span>
+            <span id="header-role" class="header-role"></span>
+            <button id="logout-button" class="logout-button" type="button">로그아웃</button>
+          </div>
+        </header>
+
+        <div class="main-content">
+          <aside id="yellow-notice" class="yellow-notice" hidden>
+            AI 분석 결과는 보조 자료이며 품질 담당자의 확인이 필요합니다. 최종 출하 승인은 현장 기준에 따라 별도로 진행하세요.
+          </aside>
 
       <main id="app-screen" hidden>
         <div class="screen-heading">
@@ -635,17 +785,28 @@
           <button id="new-inspection-link" type="button" data-route="/inspections/new" hidden>사진 등록</button>
         </div>
         <section id="home-view" class="screen-view" hidden>
-          <label class="home-date" for="home-date">날짜</label>
-          <input id="home-date" class="home-date" type="date" />
+          <div class="home-toolbar">
+            <label class="home-date" for="home-date">날짜</label>
+            <input id="home-date" class="home-date" type="date" />
+          </div>
           <p id="home-summary-error" class="error-message" role="alert" hidden></p>
           <div class="home-summary-cards" aria-live="polite">
-            <button type="button" class="home-summary-card" data-home-filter="all" aria-pressed="false"><span>검사 건수</span><strong id="home-total">0</strong></button>
-            <button type="button" class="home-summary-card" data-home-filter="NG" aria-pressed="false"><span>NG 건수</span><strong id="home-ng">0</strong></button>
-            <button type="button" class="home-summary-card" data-home-filter="HOLD" aria-pressed="false"><span>HOLD 건수</span><strong id="home-hold">0</strong></button>
-            <button type="button" class="home-summary-card" data-home-filter="review-pending" aria-pressed="false"><span>보고서 검토 대기</span><strong id="home-review-pending">0</strong></button>
+            <button type="button" class="home-summary-card" data-home-filter="all" aria-pressed="false"><span>검사 건수</span><strong id="home-total">0</strong><small>이 날짜에 등록한 검사</small></button>
+            <button type="button" class="home-summary-card card-ng" data-home-filter="NG" aria-pressed="false"><span>NG 건수</span><strong id="home-ng">0</strong><small>마지막 판단이 불량</small></button>
+            <button type="button" class="home-summary-card card-hold" data-home-filter="HOLD" aria-pressed="false"><span>HOLD 건수</span><strong id="home-hold">0</strong><small>마지막 판단이 보류</small></button>
+            <button type="button" class="home-summary-card card-review" data-home-filter="review-pending" aria-pressed="false"><span>보고서 검토 대기</span><strong id="home-review-pending">0</strong><small>사람 확인이 남은 검사</small></button>
           </div>
-          <p id="home-list-error" class="error-message" role="alert" hidden></p>
-          <div id="home-inspection-list" class="home-inspection-list" aria-live="polite"></div>
+          <div class="dashboard-panels">
+            <section class="dashboard-panel" aria-label="판정 분포">
+              <h2>판정 분포</h2>
+              <div id="home-decision-chart" class="decision-chart" aria-live="polite"></div>
+            </section>
+            <section class="dashboard-panel" aria-label="검사 목록">
+              <h2>검사 목록</h2>
+              <p id="home-list-error" class="error-message" role="alert" hidden></p>
+              <div id="home-inspection-list" class="home-inspection-list" aria-live="polite"></div>
+            </section>
+          </div>
         </section>
         <section id="settings-view" class="screen-view" hidden>
           <h2>저장소 상태</h2>
@@ -845,9 +1006,9 @@
           <a href="/" data-link>홈으로 가기</a>
         </section>
       </main>
+        </div>
+      </div>
     </div>
-
-    <footer id="app-footer" class="app-footer" hidden>텀블러 공장 품질관리 시스템입니다.</footer>
 
     <script>
       const loginBox = document.querySelector('#login-box');
@@ -857,6 +1018,10 @@
       const loginError = document.querySelector('#login-error');
       const headerActions = document.querySelector('#header-actions');
       const headerUser = document.querySelector('#header-user');
+      const headerRole = document.querySelector('#header-role');
+      const loginScreen = document.querySelector('#login-screen');
+      const appShell = document.querySelector('#app-shell');
+      const homeDecisionChart = document.querySelector('#home-decision-chart');
       const logoutButton = document.querySelector('#logout-button');
       const yellowNotice = document.querySelector('#yellow-notice');
       const appFooter = document.querySelector('#app-footer');
@@ -985,12 +1150,91 @@
           document.querySelector('#home-ng').textContent = summary.ng;
           document.querySelector('#home-hold').textContent = summary.hold;
           document.querySelector('#home-review-pending').textContent = summary.review_pending;
+          loadHomeDecisionChart();
           await loadHomeInspections();
         } catch (error) {
           if (requestId !== homeRequestId) return;
           homeSummaryError.textContent = error.message || '하루 현황을 불러오지 못했습니다.';
           homeSummaryError.hidden = false;
         }
+      }
+
+      // 대시보드 "판정 분포": 그 날짜의 검사 전체를 받아 정상·불량·보류·미판정 개수를 막대로 그립니다.
+      let homeChartRequestId = 0;
+      async function loadHomeDecisionChart() {
+        const requestId = ++homeChartRequestId;
+        const query = homeDate.value ? `?date=${encodeURIComponent(homeDate.value)}` : '';
+        try {
+          const response = await fetch(`/api/inspections${query}`);
+          const inspections = await response.json();
+          if (!response.ok) throw new Error(inspections.error || '판정 분포를 불러오지 못했습니다.');
+          if (requestId !== homeChartRequestId || window.location.pathname !== '/') return;
+          renderHomeDecisionChart(inspections);
+        } catch (error) {
+          if (requestId !== homeChartRequestId) return;
+          const message = document.createElement('p');
+          message.className = 'error-message';
+          message.textContent = error.message || '판정 분포를 불러오지 못했습니다.';
+          homeDecisionChart.replaceChildren(message);
+        }
+      }
+
+      // 도넛(가운데가 빈 원형) 그래프: 판정마다 원의 몫을 색으로 칠하고, 가운데에 전체 건수를 적습니다.
+      function renderHomeDecisionChart(inspections) {
+        homeDecisionChart.replaceChildren();
+        if (inspections.length === 0) {
+          const message = document.createElement('p');
+          message.className = 'decision-message';
+          message.textContent = '이 날짜에 등록한 검사가 없습니다.';
+          homeDecisionChart.append(message);
+          return;
+        }
+        const rows = [
+          { label: '정상', color: '#00f0ff', count: inspections.filter((item) => item.decision === 'OK').length },
+          { label: '불량', color: '#ff006e', count: inspections.filter((item) => item.decision === 'NG').length },
+          { label: '보류', color: '#a855f7', count: inspections.filter((item) => item.decision === 'HOLD').length },
+          { label: '미판정', color: '#4b4470', count: inspections.filter((item) => !decisionLabels[item.decision]).length },
+        ];
+        let start = 0;
+        const slices = rows
+          .filter((row) => row.count > 0)
+          .map((row) => {
+            const end = start + (row.count / inspections.length) * 360;
+            const slice = `${row.color} ${start}deg ${end}deg`;
+            start = end;
+            return slice;
+          });
+
+        const donut = document.createElement('div');
+        donut.className = 'decision-donut';
+        donut.style.background = `conic-gradient(${slices.join(', ')})`;
+        donut.setAttribute('role', 'img');
+        donut.setAttribute('aria-label', rows.map((row) => `${row.label} ${row.count}건`).join(', '));
+        const center = document.createElement('div');
+        center.className = 'decision-donut-center';
+        const total = document.createElement('strong');
+        total.textContent = inspections.length;
+        const caption = document.createElement('span');
+        caption.textContent = '전체 검사';
+        center.append(total, caption);
+        donut.append(center);
+
+        const legend = document.createElement('ul');
+        legend.className = 'decision-legend';
+        rows.forEach((row) => {
+          const item = document.createElement('li');
+          const swatch = document.createElement('i');
+          swatch.style.background = row.color;
+          swatch.style.color = row.color;
+          const name = document.createElement('span');
+          name.textContent = row.label;
+          const count = document.createElement('b');
+          const percent = Math.round((row.count / inspections.length) * 100);
+          count.textContent = `${row.count}건 (${percent}%)`;
+          item.append(swatch, name, count);
+          legend.append(item);
+        });
+        homeDecisionChart.append(donut, legend);
       }
 
       // 그 날짜의 검사를 받아 숫자 카드 아래에 카드로 보여 줍니다.
@@ -1162,6 +1406,8 @@
         homeSummaryError.hidden = true;
         homeListError.hidden = true;
         homeInspectionList.replaceChildren();
+        homeChartRequestId += 1;
+        homeDecisionChart.replaceChildren();
         ['#home-total', '#home-ng', '#home-hold', '#home-review-pending'].forEach((selector) => {
           document.querySelector(selector).textContent = '0';
         });
@@ -1779,6 +2025,12 @@
         }
         screenTitle.textContent = title;
         screenTitle.hidden = false;
+        // 왼쪽 메뉴에서 지금 화면의 줄을 파랗게 표시합니다(검사 상세는 대시보드 줄).
+        const activeNav = route === '/settings' ? 'settings' : route === '/inspections/new' ? 'new' : 'home';
+        document.querySelectorAll('[data-nav]').forEach((link) => {
+          if (link.dataset.nav === activeNav) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
         notFoundView.hidden = true;
         const isNewInspection = route === '/inspections/new';
         const isHome = route === '/';
@@ -1801,11 +2053,14 @@
 
       function showApp(user) {
         loginBox.hidden = true;
+        loginScreen.hidden = true;
+        appShell.hidden = false;
         appScreen.hidden = false;
         headerActions.hidden = false;
         yellowNotice.hidden = false;
         appFooter.hidden = false;
-        headerUser.textContent = `${user.username} (${roleLabels[user.role] || user.role})`;
+        headerUser.textContent = user.username;
+        headerRole.textContent = roleLabels[user.role] || user.role;
         renderScreen();
       }
 
@@ -2153,13 +2408,17 @@
           loginError.hidden = true;
           clearHome();
           headerUser.textContent = '';
+          headerRole.textContent = '';
           headerActions.hidden = true;
           yellowNotice.hidden = true;
           appFooter.hidden = true;
           appScreen.hidden = true;
+          appShell.hidden = true;
+          loginScreen.hidden = false;
           loginBox.hidden = false;
         } catch (error) {
           showLoginError(error.message || '로그아웃하지 못했습니다.');
+          loginScreen.hidden = false;
           loginBox.hidden = false;
         } finally {
           logoutButton.disabled = false;
